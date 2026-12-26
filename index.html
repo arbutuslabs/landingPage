@@ -1762,7 +1762,7 @@
         if (!endpoint || endpoint === 'APPS_SCRIPT_URL') return;
         btn.disabled = true;
         btn.textContent = 'Sending...';
-        fetch(endpoint, { method: 'POST', mode: 'no-cors', body: new FormData(form) })
+        fetch(endpoint, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form)) })
           .then(function () {
             if (typeof gtag === 'function') gtag('event', 'contact_form_submit');
             form.reset();
