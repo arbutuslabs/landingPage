@@ -1,10 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SVTQ61GYHP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SVTQ61GYHP');
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Assistant Setup: Pricing and Process | Arbutus Labs</title>
-  <meta name="description" content="Our process and pricing for AI assistant setup in the Lower Mainland: one use case at a time, paid in phases, with ongoing support only if you need it." />
+  <meta name="description" content="How I set up an AI assistant, and what it costs. One task at a time, paid in phases. In person in the Lower Mainland, remote across Canada." />
   <link rel="canonical" href="https://arbutuslabs.ca/pricing-and-process" />
   <link rel="icon" href="assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -167,6 +175,71 @@
     .contact-meta { font-size: 13px; line-height: 1.9; color: var(--muted); }
     .contact-meta a:hover { color: var(--primary); }
 
+
+    /* CONTACT FORM */
+    .contact-form {
+      max-width: 480px;
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .contact-form input[type="text"] {
+      width: 100%;
+      box-sizing: border-box;
+      background: var(--bg);
+      color: var(--primary);
+      font-family: 'Jost', sans-serif;
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.5;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 0;
+    }
+    .contact-form input::placeholder { color: var(--muted); opacity: 0.8; }
+    .contact-form input[type="text"]:focus { outline: none; border-color: var(--primary); }
+    .contact-form .btn { align-self: flex-start; cursor: pointer; }
+    .contact-form .btn:disabled { opacity: 0.6; cursor: default; }
+    .contact-form-note {
+      font-family: 'Jost', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--muted);
+      margin: 0.15rem 0 0;
+    }
+    .contact-direct {
+      margin-top: 2.25rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border);
+      max-width: 480px;
+    }
+    .contact-direct-label {
+      font-family: 'Jost', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .contact-direct .contact-email { margin-top: 0.9rem; }
+    .contact-phone-btn { display: none; }
+    @media (max-width: 760px) {
+      .contact-phone-btn {
+        display: block;
+        text-align: center;
+        border: 1px solid var(--primary);
+        color: var(--primary);
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 0.85rem 2rem;
+        margin-top: 1.25rem;
+      }
+      .contact-form .btn { align-self: stretch; text-align: center; }
+    }
+
     /* FOOTER */
     footer { border-top: 1px solid var(--border); background: var(--tint); padding: 3.5rem 0; }
     footer .wrap { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem; }
@@ -207,7 +280,8 @@
       <div class="nav-links">
         <a href="index.html#process">How It Works</a>
         <a href="index.html#case">Example</a>
-        <a href="#contact" class="btn">Start a conversation</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact" class="btn">Request a quick call</a>
       </div>
     </div>
   </nav>
@@ -216,8 +290,8 @@
     <div class="wrap">
       <p class="section-label">Pricing &amp; Process</p>
       <h1>How AI assistant setup works, <em>and what it costs.</em></h1>
-      <p class="lede">We pick the one task worth automating first, build it, test it on your real work, and you pay in phases. Each phase is its own decision, so you only move on when the last one is paying off.</p>
-      <a href="#contact" class="btn">Book a conversation</a>
+      <p class="lede">I pick the one task worth automating first, build it, and test it on your real work. You pay in phases. Each phase is its own decision, so you only move on when the last one is paying off.</p>
+      <a href="#contact" class="btn">Request a quick call</a>
       <a href="#pricing" class="text-link">See pricing</a>
     </div>
   </header>
@@ -229,31 +303,31 @@
       <p class="section-body">Most clients start with a single use case, such as invoicing or scheduling. Here is how that goes, step by step.</p>
       <ol class="steps">
         <li><div>
-          <h3>We meet</h3>
-          <p>In person anywhere in the Lower Mainland, or over a video or phone call anywhere in Canada. We learn how your business runs: your inbox, your tools, and where your time goes.</p>
+          <h3>I meet you</h3>
+          <p>In person anywhere in the Lower Mainland, or over a video or phone call anywhere in Canada. I learn how your business runs: your inbox, your tools, and where your time goes.</p>
         </div></li>
         <li><div>
-          <h3>We choose your first use case</h3>
-          <p>We narrow the list down to the one task that gives you the most back, and plan the later ones at the same time. That way the first choices we make never get in the way of what you add next.</p>
+          <h3>I choose your first use case</h3>
+          <p>I narrow the list down to the one task that gives you the most back, and plan the later ones at the same time. That way the first choices I make never get in the way of what you add next.</p>
         </div></li>
         <li><div>
-          <h3>We research and choose the tools</h3>
-          <p>We test the options first. Where an existing tool does the job, we set that up around your workflow. Where nothing fits, we build something from scratch.</p>
+          <h3>I research and choose the tools</h3>
+          <p>I test the options first. Where an existing tool does the job, I set that up around your workflow. Where nothing fits, I build something from scratch.</p>
         </div></li>
         <li><div>
-          <h3>Deposit, then we start</h3>
+          <h3>Deposit, then I start</h3>
           <p>Work begins once the deposit is in. The deposit is credited toward the final bill for that phase.</p>
         </div></li>
         <li><div>
-          <h3>We integrate it</h3>
-          <p>We connect the assistant to the tools you already use, such as your email, calendar and invoicing, so nothing about how you work has to change.</p>
+          <h3>I connect it</h3>
+          <p>I connect the assistant to the tools you already use, such as your email, calendar and invoicing, so nothing about how you work has to change.</p>
         </div></li>
         <li><div>
-          <h3>We test it on your real work</h3>
+          <h3>I test it on your real work</h3>
           <p>Your own invoices, emails and schedule, before anything goes live. Nothing is sent without your approval.</p>
         </div></li>
         <li><div>
-          <h3>We finish, then final payment</h3>
+          <h3>I finish, then final payment</h3>
           <p>You review the result. When it works the way you expect, you pay the balance for that phase.</p>
         </div></li>
         <li><div>
@@ -268,17 +342,17 @@
     <div class="wrap">
       <p class="section-label">Pricing</p>
       <h2 class="section-headline">Paid in phases, not up front.</h2>
-      <p class="section-body">These are typical prices in Canadian dollars. Your exact figure depends on the tools involved, and we confirm it in writing before any work starts.</p>
+      <p class="section-body">These are typical prices in Canadian dollars. Your exact figure depends on the tools involved, and I confirm it in writing before any work starts.</p>
       <table class="price-table">
         <thead><tr><th>Phase</th><th>What you get</th><th class="price">Price (CAD)</th></tr></thead>
         <tbody>
-          <tr><td>Discovery deposit</td><td>We map your workflow, research and choose the right tools, and test them on your real examples. The amount depends on how much research your project needs. Credited toward your build.</td><td class="price">$300 to $500</td></tr>
-          <tr><td>Standard setup</td><td>The task that gives you the most time back, set up and tested on your real work. Common examples: drafting invoices from email, sorting and replying to messages, or booking appointments. You approve before anything is sent. This is the price for smaller-scale businesses.</td><td class="price">From $1,200</td></tr>
-          <tr><td>Integrations and custom builds</td><td>Several tools connected together, or something built from scratch where nothing off the shelf fits, including custom connections for AI tools such as MCP servers. Quoted in writing after discovery.</td><td class="price">Up to $3,500</td></tr>
+          <tr><td>Discovery deposit</td><td>I map your workflow, research and choose the right tools, and test them on your real examples. The amount depends on how much research your project needs. Credited toward your build.</td><td class="price">$300 to $500</td></tr>
+          <tr><td>Standard setup</td><td>The task that gives you the most time back, set up and tested on your real work. Common examples: drafting invoices from email, sorting and replying to messages, or booking appointments. You approve before anything is sent. For one task, for a small business.</td><td class="price">From $1,200</td></tr>
+          <tr><td>Integrations and custom builds</td><td>Several tools connected together, or something built from scratch where nothing off the shelf fits. Quoted in writing after discovery.</td><td class="price">Quoted after discovery</td></tr>
         </tbody>
       </table>
       <p class="price-note">See a finished project: <a href="ai-assistant-hauling-case-study.html" style="color:var(--accent);text-decoration:underline">AI assistant for a hauling company</a>.</p>
-      <p class="price-note">Most projects land between <strong>$1,200 and $3,500</strong>. Software subscriptions and text message fees are paid directly by you at cost, with no markup from us.</p>
+      <p class="price-note">Most projects land between <strong>$1,200 and $3,500</strong>. Software subscriptions and text message fees are paid directly by you at cost, with no markup from me.</p>
     </div>
   </section>
 
@@ -286,22 +360,22 @@
     <div class="wrap">
       <p class="section-label">After It Is Running</p>
       <h2 class="section-headline">Ongoing support, only if you need it.</h2>
-      <p class="section-body">Some setups run on their own. Others benefit from someone keeping an eye on them. If yours does, we discuss a monthly retainer once the assistant is up and running. It is never required, and you can stop at any time.</p>
+      <p class="section-body">Some setups run on their own. Others benefit from someone keeping an eye on them. If yours does, I discuss a monthly retainer once the assistant is up and running. It is never required, and you can stop at any time.</p>
       <p class="section-body">Ongoing support starts at <strong>$500 per month</strong>. It usually covers fixes, small changes as your business changes, and a regular check-in.</p>
     </div>
   </section>
 
   <section id="how-we-work">
     <div class="wrap">
-      <p class="section-label">How We Work</p>
-      <h2 class="section-headline">What you can expect from us.</h2>
+      <p class="section-label">How I Work</p>
+      <h2 class="section-headline">What you can expect from me.</h2>
       <div class="cards">
-        <div class="card"><h3>Existing tools first</h3><p>We build custom only when nothing off the shelf fits. That keeps your cost down and your setup simple.</p></div>
+        <div class="card"><h3>Existing tools first</h3><p>I build custom only when nothing off the shelf fits. That keeps your cost down and your setup simple.</p></div>
         <div class="card"><h3>You approve everything</h3><p>The assistant drafts and prepares. Nothing is sent to a client or customer until you say so.</p></div>
-        <div class="card"><h3>You own it</h3><p>The accounts, data and tools stay yours. If we ever stop working together, you keep what we built.</p></div>
-        <div class="card"><h3>Your data stays in your accounts</h3><p>We follow BC and Canadian privacy rules (PIPA and PIPEDA) and tell you plainly where your information goes.</p></div>
-        <div class="card"><h3>In person when you want it</h3><p>We can meet anywhere in the Lower Mainland, including Vancouver, Burnaby, Richmond, Surrey, Langley and the North Shore, or work with you remotely anywhere in Canada.</p></div>
-        <div class="card"><h3>An honest answer</h3><p>If AI is not the right fit for your business, we say so. In that case you only pay for discovery.</p></div>
+        <div class="card"><h3>You keep using what I built</h3><p>The accounts, data and tools stay yours. After full payment, you can keep using the setup if I stop working together.</p></div>
+        <div class="card"><h3>Your data stays in your accounts</h3><p>I follow BC and Canadian privacy rules (PIPA and PIPEDA) and tell you plainly where your information goes.</p></div>
+        <div class="card"><h3>In person when you want it</h3><p>I can meet anywhere in the Lower Mainland, including Vancouver, Burnaby, Richmond, Surrey, Langley and the North Shore, or work with you remotely anywhere in Canada.</p></div>
+        <div class="card"><h3>An honest answer</h3><p>If AI is not the right fit for your business, I say so. In that case you only pay for discovery.</p></div>
       </div>
     </div>
   </section>
@@ -312,12 +386,12 @@
       <h2 class="section-headline">Common questions.</h2>
       <div class="faq">
         <details><summary>How much does it cost to set up an AI assistant for a small business?</summary><p>Most single-task setups, such as invoicing, start around $1,200 after a $300 to $500 discovery deposit. Larger projects with several integrations or custom builds go up to about $3,500. You see the figure in writing before work begins.</p></details>
-        <details><summary>Do I have to commit to everything up front?</summary><p>No. Each phase is its own decision. You pay a deposit, we build and test, you approve, and you pay the balance. Then you choose whether to continue.</p></details>
-        <details><summary>Do I need new software, or does it work with what I already use?</summary><p>It works with what you already use, such as Gmail and Google Calendar. We only suggest new tools when they clearly save you time.</p></details>
+        <details><summary>Do I have to commit to everything up front?</summary><p>No. Each phase is its own decision. You pay a deposit, I build and test, you approve, and you pay the balance. Then you choose whether to continue.</p></details>
+        <details><summary>Do I need new software, or does it work with what I already use?</summary><p>It works with what you already use, such as Gmail and Google Calendar. I only suggest new tools when they clearly save you time.</p></details>
         <details><summary>Will it send anything without my approval?</summary><p>No. By default the assistant drafts and you approve before anything goes out.</p></details>
-        <details><summary>Is it safe to give an AI assistant access to my business email?</summary><p>It can be, if it is set up carefully. We limit what it can access, keep your data in your own accounts, and explain exactly what it can and cannot do before you agree.</p></details>
-        <details><summary>Can you meet in person?</summary><p>Yes, anywhere in the Lower Mainland. We can also work by video or phone with businesses anywhere in Canada.</p></details>
-        <details><summary>What if I only need help picking a tool?</summary><p>That works. Many people only need a recommendation and a short setup session. We will tell you honestly if an existing tool is all you need.</p></details>
+        <details><summary>Is it safe to give an AI assistant access to my business email?</summary><p>It can be, if it is set up carefully. I limit what it can access, keep your data in your own accounts, and explain exactly what it can and cannot do before you agree.</p></details>
+        <details><summary>Can you meet in person?</summary><p>Yes, anywhere in the Lower Mainland. I can also work by video or phone with businesses anywhere in Canada.</p></details>
+        <details><summary>What if I only need help picking a tool?</summary><p>That works. Many people only need a recommendation and a short setup session. I will tell you honestly if an existing tool is all you need.</p></details>
       </div>
     </div>
   </section>
@@ -326,13 +400,26 @@
     <div class="wrap">
       <p class="section-label">Get In Touch</p>
       <h2 class="section-headline">Start with a conversation.</h2>
-      <p class="section-body">A short call from anywhere in Canada, or a coffee in the Lower Mainland, about how your business runs and where an assistant could take work off your hands. If it is not a fit, we will say so.</p>
+      <p class="section-body">A short call from anywhere in Canada, or a coffee in the Lower Mainland, about how your business runs and where an assistant could take work off your hands. If it is not a fit, I'll say so.</p>
       <div>
-        <a href="mailto:tyson@arbutuslabs.ca" class="contact-email">tyson@arbutuslabs.ca</a>
-        <p class="contact-meta">
-          <a href="tel:+12369791818">(236) 979-1818</a> &middot; call or text<br />
-          Vancouver, BC &middot; In person in the Lower Mainland, remote across Canada
-        </p>
+        <form class="contact-form" id="contact-form" data-endpoint="https://script.google.com/macros/s/AKfycbyiezT-Ne0epvk2WkxsApBeJNvUi5ihBRMElowSNRrBGVNM1crvsPYXJJKpA6u-YSwq/exec">
+          <input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required />
+          <input type="text" name="contact" placeholder="Email or phone number" aria-label="Email or phone number" required />
+          <input type="hidden" name="page" value="pricing" />
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
+          <button type="submit" class="btn">Request a quick call</button>
+          <p class="contact-form-note" id="contact-form-status" aria-live="polite">I'll reach out the same day to find 15 minutes.</p>
+        </form>
+
+        <div class="contact-direct">
+          <p class="contact-direct-label">Or reach me directly</p>
+          <a href="mailto:tyson@arbutuslabs.ca" class="contact-email">tyson@arbutuslabs.ca</a>
+          <a href="tel:+12369791818" class="contact-phone-btn">Call or text (236) 979-1818</a>
+          <p class="contact-meta">
+            <a href="tel:+12369791818">(236) 979-1818</a> &middot; call or text<br />
+            Vancouver, BC &middot; In person in the Lower Mainland, remote across Canada
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -353,5 +440,44 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+      if (!a || typeof gtag !== 'function') return;
+      var isPhone = a.getAttribute('href').indexOf('tel:') === 0;
+      gtag('event', isPhone ? 'contact_phone_click' : 'contact_email_click', {
+        link_url: a.getAttribute('href'),
+        transport_type: 'beacon'
+      });
+    });
+  </script>
+  <script>
+    (function () {
+      var form = document.getElementById('contact-form');
+      if (!form) return;
+      var btn = form.querySelector('button[type="submit"]');
+      var status = document.getElementById('contact-form-status');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var endpoint = form.getAttribute('data-endpoint');
+        if (!endpoint || endpoint === 'APPS_SCRIPT_URL') return;
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+        fetch(endpoint, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form)) })
+          .then(function () {
+            if (typeof gtag === 'function') gtag('event', 'contact_form_submit');
+            form.reset();
+            btn.textContent = 'Sent';
+            status.textContent = "Got it \u2014 I'll reach out today.";
+          })
+          .catch(function () {
+            btn.disabled = false;
+            btn.textContent = 'Request a quick call';
+            status.textContent = 'Something went wrong \u2014 email tyson@arbutuslabs.ca or call (236) 979-1818.';
+          });
+      });
+    })();
+  </script>
 </body>
 </html>

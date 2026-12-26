@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SVTQ61GYHP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SVTQ61GYHP');
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hauling Company AI Assistant Case Study | Arbutus Labs</title>
@@ -167,6 +175,71 @@
     .contact-meta { font-size: 13px; line-height: 1.9; color: var(--muted); }
     .contact-meta a:hover { color: var(--primary); }
 
+
+    /* CONTACT FORM */
+    .contact-form {
+      max-width: 480px;
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .contact-form input[type="text"] {
+      width: 100%;
+      box-sizing: border-box;
+      background: var(--bg);
+      color: var(--primary);
+      font-family: 'Jost', sans-serif;
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.5;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 0;
+    }
+    .contact-form input::placeholder { color: var(--muted); opacity: 0.8; }
+    .contact-form input[type="text"]:focus { outline: none; border-color: var(--primary); }
+    .contact-form .btn { align-self: flex-start; cursor: pointer; }
+    .contact-form .btn:disabled { opacity: 0.6; cursor: default; }
+    .contact-form-note {
+      font-family: 'Jost', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--muted);
+      margin: 0.15rem 0 0;
+    }
+    .contact-direct {
+      margin-top: 2.25rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border);
+      max-width: 480px;
+    }
+    .contact-direct-label {
+      font-family: 'Jost', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .contact-direct .contact-email { margin-top: 0.9rem; }
+    .contact-phone-btn { display: none; }
+    @media (max-width: 760px) {
+      .contact-phone-btn {
+        display: block;
+        text-align: center;
+        border: 1px solid var(--primary);
+        color: var(--primary);
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 0.85rem 2rem;
+        margin-top: 1.25rem;
+      }
+      .contact-form .btn { align-self: stretch; text-align: center; }
+    }
+
     /* FOOTER */
     footer { border-top: 1px solid var(--border); background: var(--tint); padding: 3.5rem 0; }
     footer .wrap { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem; }
@@ -229,7 +302,8 @@
       <div class="nav-links">
         <a href="index.html#process">How It Works</a>
         <a href="index.html#case">Example</a>
-        <a href="#contact" class="btn">Start a conversation</a>
+        <a href="pricing-and-process.html">Pricing</a>
+        <a href="#contact" class="btn">Request a quick call</a>
       </div>
     </div>
   </nav>
@@ -238,7 +312,7 @@
     <div class="wrap">
       <p class="section-label">Case Study</p>
       <h1>An AI assistant that invoices and schedules <em>for a hauling company.</em></h1>
-      <p class="lede">A Lower Mainland hauling company spent its evenings turning job emails into invoices and juggling bookings between loads. We set up an AI assistant that drafts every invoice from the job email, books jobs, handles texts, and takes voice requests from the truck. The owner approves everything before it goes out.</p>
+      <p class="lede">A Lower Mainland hauling company spent its evenings turning job emails into invoices and juggling bookings between loads. I set up an AI assistant that drafts every invoice from the job email, books jobs, handles texts, and takes voice requests from the truck. The owner approves everything before it goes out.</p>
       <div class="summary">
         <div><p class="k">Industry</p><p class="v">Hauling and logistics</p></div>
         <div><p class="k">Location</p><p class="v">Lower Mainland, BC</p></div>
@@ -259,7 +333,7 @@
 
   <section id="what">
     <div class="wrap">
-      <p class="section-label">What We Set Up</p>
+      <p class="section-label">What I Set Up</p>
       <h2 class="section-headline">An assistant built around how the business already runs.</h2>
       <div class="cards">
         <div class="card"><h3>Invoices drafted from job emails</h3><p>When a job email comes in, the assistant pulls out the details and drafts the invoice in the company's own template, ready to approve.</p></div>
@@ -287,9 +361,9 @@
 
   <section id="approach">
     <div class="wrap">
-      <p class="section-label">Our Approach</p>
+      <p class="section-label">How I Approached It</p>
       <h2 class="section-headline">Existing tools first, built in phases.</h2>
-      <p class="section-body">We met in person, mapped how jobs and invoices actually moved through the business, and tested on real invoices before anything went live. Instead of building new software, we set up and customized tools the company could keep using on its own accounts.</p>
+      <p class="section-body">I met the owner in person, mapped how jobs and invoices actually moved through the business, and tested on real invoices before anything went live. Instead of building new software, I set up and customized tools the company could keep using on its own accounts.</p>
       <div class="tools"><span>Gmail</span><span>Google Calendar</span><span>Siri Shortcuts</span><span>Twilio text messaging</span><span>ChatGPT or Claude</span></div>
       <p class="section-body" style="margin-top:1.5rem">The work was delivered one phase at a time, starting with invoicing. Each phase was its own decision, and software and text fees are paid directly by the company at cost.</p>
     </div>
@@ -315,7 +389,8 @@
         <details><summary>Does it send anything without my approval?</summary><p>No. The assistant drafts invoices and replies. Nothing goes out until you approve it.</p></details>
         <details><summary>Do I need new software?</summary><p>No. It works with tools you likely already use, such as Gmail and Google Calendar. Subscriptions stay in your name and you pay them at cost.</p></details>
         <details><summary>What does a setup like this cost?</summary><p>A single use case such as invoicing starts from about $1,200 after a discovery deposit, and larger setups with several integrations go up to about $3,500. See <a href="pricing-and-process.html" style="color:var(--accent);text-decoration:underline">pricing and process</a> for details.</p></details>
-        <details><summary>Do you work with hauling companies outside Vancouver?</summary><p>Yes. We meet in person anywhere in the Lower Mainland, including Surrey, Langley, Burnaby, Richmond and Coquitlam, and work remotely with hauling companies across Canada.</p></details>
+        <details><summary>What if the paperwork is a paper BOL, not an email?</summary><p>Then the starting point is a photo of the BOL. I set up the weekly invoice from those photos, priced the way you already price, and you approve it before it goes out.</p></details>
+        <details><summary>Do you work with hauling companies outside Vancouver?</summary><p>Yes. I meet in person anywhere in the Lower Mainland, including Surrey, Langley, Burnaby, Richmond and Coquitlam, and work remotely with hauling companies across Canada.</p></details>
       </div>
     </div>
   </section>
@@ -324,13 +399,26 @@
     <div class="wrap">
       <p class="section-label">Get In Touch</p>
       <h2 class="section-headline">Want this for your business?</h2>
-      <p class="section-body">A short call from anywhere in Canada, or a coffee in the Lower Mainland, about how your business runs and where an assistant could take work off your hands. If it is not a fit, we will say so.</p>
+      <p class="section-body">A short call from anywhere in Canada, or a coffee in the Lower Mainland, about how your business runs and where an assistant could take work off your hands. If it is not a fit, I'll say so.</p>
       <div>
-        <a href="mailto:tyson@arbutuslabs.ca" class="contact-email">tyson@arbutuslabs.ca</a>
-        <p class="contact-meta">
-          <a href="tel:+12369791818">(236) 979-1818</a> &middot; call or text<br />
-          Vancouver, BC &middot; In person in the Lower Mainland, remote across Canada
-        </p>
+        <form class="contact-form" id="contact-form" data-endpoint="https://script.google.com/macros/s/AKfycbyiezT-Ne0epvk2WkxsApBeJNvUi5ihBRMElowSNRrBGVNM1crvsPYXJJKpA6u-YSwq/exec">
+          <input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required />
+          <input type="text" name="contact" placeholder="Email or phone number" aria-label="Email or phone number" required />
+          <input type="hidden" name="page" value="hauling-case-study" />
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
+          <button type="submit" class="btn">Request a quick call</button>
+          <p class="contact-form-note" id="contact-form-status" aria-live="polite">I'll reach out the same day to find 15 minutes.</p>
+        </form>
+
+        <div class="contact-direct">
+          <p class="contact-direct-label">Or reach me directly</p>
+          <a href="mailto:tyson@arbutuslabs.ca" class="contact-email">tyson@arbutuslabs.ca</a>
+          <a href="tel:+12369791818" class="contact-phone-btn">Call or text (236) 979-1818</a>
+          <p class="contact-meta">
+            <a href="tel:+12369791818">(236) 979-1818</a> &middot; call or text<br />
+            Vancouver, BC &middot; In person in the Lower Mainland, remote across Canada
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -351,5 +439,44 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+      if (!a || typeof gtag !== 'function') return;
+      var isPhone = a.getAttribute('href').indexOf('tel:') === 0;
+      gtag('event', isPhone ? 'contact_phone_click' : 'contact_email_click', {
+        link_url: a.getAttribute('href'),
+        transport_type: 'beacon'
+      });
+    });
+  </script>
+  <script>
+    (function () {
+      var form = document.getElementById('contact-form');
+      if (!form) return;
+      var btn = form.querySelector('button[type="submit"]');
+      var status = document.getElementById('contact-form-status');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var endpoint = form.getAttribute('data-endpoint');
+        if (!endpoint || endpoint === 'APPS_SCRIPT_URL') return;
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+        fetch(endpoint, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form)) })
+          .then(function () {
+            if (typeof gtag === 'function') gtag('event', 'contact_form_submit');
+            form.reset();
+            btn.textContent = 'Sent';
+            status.textContent = "Got it \u2014 I'll reach out today.";
+          })
+          .catch(function () {
+            btn.disabled = false;
+            btn.textContent = 'Request a quick call';
+            status.textContent = 'Something went wrong \u2014 email tyson@arbutuslabs.ca or call (236) 979-1818.';
+          });
+      });
+    })();
+  </script>
 </body>
 </html>

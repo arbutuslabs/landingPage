@@ -12,13 +12,13 @@
     gtag('config', 'G-SVTQ61GYHP');
   </script>
   <title>Arbutus Labs | AI Consulting &amp; Automation in Vancouver, BC</title>
-  <meta name="description" content="Arbutus Labs sets up AI assistants for Lower Mainland businesses: invoicing from email, scheduling and back-office work, in the tools you already use." />
+  <meta name="description" content="I set up AI assistants for small businesses: invoicing, email and scheduling, in your current tools. In person in the Lower Mainland, remote across Canada." />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="canonical" href="https://arbutuslabs.ca/" />
   <meta name="theme-color" content="#2D3B28" />
   <!-- Open Graph -->
   <meta property="og:title" content="Arbutus Labs | AI Consulting &amp; Automation in Vancouver, BC" />
-  <meta property="og:description" content="AI consulting and custom systems for builders, hauling and logistics, real estate, and law firms in Vancouver — invoice processing, budget tracking, and back-office automation inside the tools you already use." />
+  <meta property="og:description" content="I set up AI assistants for small businesses: invoicing, email and scheduling, in your current tools. In person in the Lower Mainland, remote across Canada." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://arbutuslabs.ca/" />
   <meta property="og:image" content="https://arbutuslabs.ca/logo-white.png" />
@@ -28,7 +28,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Arbutus Labs | AI Consulting &amp; Automation in Vancouver, BC" />
-  <meta name="twitter:description" content="AI consulting and custom systems for builders, hauling and logistics, real estate, and law firms in Vancouver — invoice processing, budget tracking, and back-office automation inside the tools you already use." />
+  <meta name="twitter:description" content="I set up AI assistants for small businesses: invoicing, email and scheduling, in your current tools. In person in the Lower Mainland, remote across Canada." />
   <meta name="twitter:image" content="https://arbutuslabs.ca/logo-white.png" />
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -36,7 +36,7 @@
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": "Arbutus Labs",
-    "description": "Arbutus Labs advises on, builds and maintains AI systems for businesses in trades, hauling and logistics, real estate, and law — invoice processing, real-time budget tracking, and back-office automation inside the tools clients already use.",
+    "description": "Tyson Chernen of Arbutus Labs sets up AI assistants for small businesses: invoicing, email, and scheduling, in the tools clients already use. Based in Vancouver, BC. In person in the Lower Mainland, remote across Canada.",
     "url": "https://arbutuslabs.ca/",
     "logo": "https://arbutuslabs.ca/assets/logo.png",
     "image": "https://arbutuslabs.ca/assets/logo.png",
@@ -56,15 +56,16 @@
       "addressRegion": "BC",
       "addressCountry": "CA"
     },
-    "areaServed": {
-      "@type": "GeoCircle",
-      "geoMidpoint": {
-        "@type": "GeoCoordinates",
-        "latitude": 49.2827,
-        "longitude": -123.1207
+    "areaServed": [
+      {
+        "@type": "AdministrativeArea",
+        "name": "Lower Mainland, British Columbia"
       },
-      "geoRadius": "500 km"
-    },
+      {
+        "@type": "Country",
+        "name": "Canada"
+      }
+    ],
     "knowsAbout": ["AI Automation", "Business Process Automation", "Custom AI Systems", "Knowledge Systems", "Workflow Automation"],
     "priceRange": "$$",
     "sameAs": ["https://www.linkedin.com/company/arbutus-lab/"]
@@ -378,6 +379,82 @@
     .contact-phone-btn {
       display: none;
     }
+
+
+    /* ── GOOGLE REVIEWS ────────────────────────────────── */
+    .reviews-section {
+      padding: 3.5rem 0 1rem;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .review-card {
+      margin: 0;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 1.6rem 1.5rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .review-stars {
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      font-size: 15px;
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .review-card blockquote {
+      margin: 0;
+      font-family: 'Jost', sans-serif;
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--primary);
+    }
+
+    .review-card figcaption {
+      margin-top: auto;
+      padding-top: 1.15rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+    }
+
+    .review-card figcaption span {
+      display: block;
+      margin-top: 0.2rem;
+      font-weight: 300;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .reviews-link {
+      margin-top: 1.5rem;
+    }
+
+    .reviews-link a {
+      font-family: 'Jost', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .reviews-link a:hover { color: var(--primary); }
 
     /* ── SECTION SHARED ────────────────────────────────── */
     section {
@@ -1220,6 +1297,12 @@
         margin: 0.5rem 0 0;
       }
 
+
+      .reviews-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
       .clients-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 2rem;
@@ -1346,7 +1429,7 @@
         <a href="#process">How It Works</a>
         <a href="#case">Example</a>
         <a href="pricing-and-process.html">Pricing</a>
-        <a href="#contact" class="btn">Start a conversation</a>
+        <a href="#contact" class="btn">Request a quick call</a>
       </div>
     </div>
   </nav>
@@ -1357,10 +1440,10 @@
       <div class="hero-grid">
 
         <div class="hero-left">
-          <h1 class="reveal">We advise on, design and build AI systems that fit <em>the way you already work.</em></h1>
-          <p class="reveal reveal-d1">Arbutus Labs is a specialized AI consulting and implementation team. We learn how your business runs, recommend the right tool, set it up around your workflow or build it where nothing fits, and stay on to keep it working.</p>
+          <h1 class="reveal">I set up AI assistants that handle the paperwork, <em>in the tools you already use.</em></h1>
+          <p class="reveal reveal-d1">I'm Tyson Chernen, in Vancouver. I meet in person across the Lower Mainland and work remotely across Canada. Tell me the task that eats your week. I set it up, test it on your real work, and nothing goes out until you approve it.</p>
           <div class="reveal reveal-d2">
-            <a href="#contact" class="btn">Start a conversation</a>
+            <a href="#contact" class="btn">Request a quick call</a>
             <a href="#process" class="text-link">See how it works</a>
           </div>
         </div>
@@ -1397,26 +1480,48 @@
         <p class="clients-caption reveal reveal-d1">Builders, real estate, law, hauling and logistics, and professional services.</p>
       </div>
 
+      <div class="reviews-section" id="reviews">
+        <p class="section-label reveal">What clients say</p>
+        <div class="reviews-grid reveal reveal-d1">
+          <figure class="review-card">
+            <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>Tyson is the real deal. I run Blossom Landscaping, and I'm not a tech guy. I just wanted AI to save me time without a headache. Tyson got it right away. He learned how we actually run things and set us up with tools that fit our business instead of some cookie-cutter package. He's fast, knows his stuff inside and out, and explains it so it makes sense. You can tell he's ahead of the curve on this AI stuff. If you own a small business and you're wondering whether AI is worth it, stop wondering and call Tyson. 10/10.</blockquote>
+            <figcaption>Blossom Landscaping <span>Google review</span></figcaption>
+          </figure>
+          <figure class="review-card">
+            <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>Tyson at Arbutus Labs set up ChatGPT so it can see my school website. Now I just ask it what's due this week, how my grades look or what was covered in class, and it tells me. He also helped me design a video builder that turns my notes into videos. We met in person in Vancouver and he explained everything in plain terms. It saves me hours every week. If you're in the Lower Mainland and want AI set up to actually help with your day, I'd recommend him.</blockquote>
+            <figcaption>Luka Garcia <span>Google review</span></figcaption>
+          </figure>
+          <figure class="review-card">
+            <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>Tyson helped us with automating our invoice and quoting system and it has already reduced administrative efforts by more than we could have ever expected! He is a great communicator who was able to meet both in person and virtually. Would highly recommend his services!</blockquote>
+            <figcaption>Duncan Woods <span>Google review</span></figcaption>
+          </figure>
+        </div>
+        <p class="reviews-link reveal reveal-d1"><a href="https://www.google.com/maps?cid=11554270912046798519" target="_blank" rel="noopener">Read the reviews on Google</a></p>
+      </div>
+
     </div>
   </div>
 
   <!-- THE PROBLEM -->
   <section id="problem">
     <div class="wrap">
-      <p class="section-label reveal">Where We Start</p>
-      <h2 class="section-headline reveal">Most clients come to us for one of these.</h2>
+      <p class="section-label reveal">Where I Start</p>
+      <h2 class="section-headline reveal">Most people come to me for one of these.</h2>
       <div class="safety-rows reveal reveal-d1">
         <div class="safety-row">
           <h3>Invoicing from email</h3>
-          <p>Invoices drafted from your job emails in your template, with overdue ones tracked for you.</p>
+          <p>I draft the invoice from the job email, in your template. You approve it before it goes out. Overdue invoices get flagged.</p>
         </div>
         <div class="safety-row">
           <h3>Email, texts and scheduling</h3>
-          <p>Replies drafted, appointments booked and reminders sent, ready for you to approve.</p>
+          <p>Replies drafted, appointments booked, reminders set. You approve what gets sent.</p>
         </div>
         <div class="safety-row">
-          <h3>Someone local to set it up</h3>
-          <p>We meet in person anywhere in the Lower Mainland, work remotely across Canada, and do the setup with you.</p>
+          <h3>Paper tickets and BOLs</h3>
+          <p>If you still bill from paper BOLs or tickets, I set up your weekly invoice from photos of them, priced the way you already price. You approve it before it goes out.</p>
         </div>
       </div>
     </div>
@@ -1425,9 +1530,9 @@
   <!-- WHAT WE DO -->
   <section class="tinted" id="what">
     <div class="wrap">
-      <p class="section-label reveal">What We Do</p>
-      <h2 class="section-headline reveal">We pick it, set it up, and make it yours.</h2>
-      <p class="section-body reveal reveal-d1">We find the right AI tool for your business, set it up around your workflow, and customize it with your templates and rules. If nothing off the shelf fits, we build it.</p>
+      <p class="section-label reveal">What I Do</p>
+      <h2 class="section-headline reveal">I pick the tool, set it up, and fit it to your work.</h2>
+      <p class="section-body reveal reveal-d1">I find the right AI tool for your business, set it up around your workflow, and use your templates and rules. If nothing off the shelf fits, I build it.</p>
 
       <p class="cap-note reveal reveal-d2">Nothing gets sent until you approve it.</p>
     </div>
@@ -1438,39 +1543,39 @@
     <div class="wrap">
       <p class="section-label reveal">Example</p>
       <div class="case-study reveal">
-        <div class="case-study-label">Residential Development Company, Vancouver, BC</div>
-        <p class="case-quote">From inbox to the right budget line in a single tap.</p>
+        <div class="case-study-label">A Lower Mainland hauler</div>
+        <p class="case-quote">Paper BOLs in, finished invoice out. You approve it.</p>
         <div class="case-study-grid">
           <div class="case-study-col">
             <h4>The problem</h4>
-            <p>Invoices arrived by email across several projects. Each one was read, typed into the right budget by hand, and overruns were easy to miss.</p>
+            <p>The week's loads came back as paper BOLs. The weekly invoice was built by hand from those tickets, after the driving was done.</p>
           </div>
           <div class="case-study-col">
-            <h4>What we set up</h4>
-            <p>Invoices now show up in the owner's chat within seconds, details already filled in, and land in the right project budget with one tap.</p>
+            <h4>What I set up</h4>
+            <p>The drivers or the owner snap photos of the paper BOLs. The assistant reads them and builds the weekly invoice, priced the way the company already prices.</p>
           </div>
           <div class="case-study-col">
             <h4>The result</h4>
-            <p>Budgets stay current, with a warning the moment any line runs hot. The owner makes the call. The assistant does the paperwork.</p>
+            <p>The owner reviews the weekly invoice and approves it before anything goes out.</p>
           </div>
         </div>
         <div class="case-stats">
           <div class="case-stat">
-            <div class="case-stat-metric">Seconds</div>
-            <div class="case-stat-label">from invoice to details in chat</div>
+            <div class="case-stat-metric">BOL photos</div>
+            <div class="case-stat-label">snapped by the drivers or the owner</div>
           </div>
           <div class="case-stat">
-            <div class="case-stat-metric">One tap</div>
-            <div class="case-stat-label">to file it in the right budget</div>
+            <div class="case-stat-metric">Weekly invoice</div>
+            <div class="case-stat-label">built from those photos, priced their way</div>
           </div>
           <div class="case-stat">
-            <div class="case-stat-metric">Early warnings</div>
-            <div class="case-stat-label">before a budget line becomes an overrun</div>
+            <div class="case-stat-metric">Owner approval</div>
+            <div class="case-stat-label">before anything goes out</div>
           </div>
         </div>
       </div>
       <div class="reveal" style="margin-top:2.5rem">
-        <a href="ai-assistant-hauling-case-study.html" class="text-link" style="margin-left:0">Read another example: an AI assistant for a hauling company</a>
+        <a href="ai-assistant-hauling-case-study.html" class="text-link" style="margin-left:0">Read the full example: an AI assistant for a hauling company</a>
       </div>
     </div>
   </section>
@@ -1485,12 +1590,12 @@
 
         <div class="step reveal">
           <h3><span class="step-num">01</span>Meet</h3>
-          <p>In person anywhere in the Lower Mainland, or over a 15-minute call anywhere in Canada. We find the task costing you the most time.</p>
+          <p>In person anywhere in the Lower Mainland, or over a 15-minute call anywhere in Canada. I find the task costing you the most time.</p>
         </div>
 
         <div class="step reveal reveal-d1">
           <h3><span class="step-num">02</span>Start with one task</h3>
-          <p>We set it up and test it on your real work. Deposit up front, the balance once it works.</p>
+          <p>I set it up and test it on your real work. You pay a deposit, and it is credited toward the build. You pay the balance only once it works the way you expect.</p>
         </div>
 
         <div class="step reveal reveal-d2">
@@ -1512,8 +1617,8 @@
             <p>It runs on accounts you already own, and is never used to train AI models.</p>
           </div>
           <div class="safety-row">
-            <h3>You own the setup</h3>
-            <p>If we stop working together, you keep everything.</p>
+            <h3>You keep using what I built</h3>
+            <p>Your accounts and your data stay yours. After full payment, you can keep using the setup if I stop working together.</p>
           </div>
         </div>
       </div>
@@ -1529,7 +1634,7 @@
     <div class="wrap">
       <p class="section-label reveal">Get In Touch</p>
       <h2 class="section-headline reveal">Start with a conversation.</h2>
-      <p class="section-body reveal reveal-d1">A short call from anywhere in Canada, or a coffee in the Lower Mainland, about where your time goes. If AI isn't a fit, we'll say so.</p>
+      <p class="section-body reveal reveal-d1">A short call from anywhere in Canada, or a coffee in the Lower Mainland, about where your time goes. If AI isn't a fit, I'll say so.</p>
       <div class="reveal reveal-d2">
         <form class="contact-form" id="contact-form" data-endpoint="https://script.google.com/macros/s/AKfycbyiezT-Ne0epvk2WkxsApBeJNvUi5ihBRMElowSNRrBGVNM1crvsPYXJJKpA6u-YSwq/exec">
           <input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required />
