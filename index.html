@@ -926,6 +926,67 @@
 
     .contact-meta a:hover { color: var(--primary); }
 
+
+    /* ── CONTACT FORM ──────────────────────────────────── */
+    .contact-form {
+      max-width: 480px;
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .contact-form input[type="text"] {
+      width: 100%;
+      box-sizing: border-box;
+      background: var(--bg);
+      color: var(--primary);
+      font-family: 'Jost', sans-serif;
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.5;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 0;
+      transition: border-color 0.3s ease;
+    }
+
+    .contact-form input::placeholder { color: var(--muted); opacity: 0.8; }
+
+    .contact-form input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .contact-form .btn { align-self: flex-start; cursor: pointer; }
+    .contact-form .btn:disabled { opacity: 0.6; cursor: default; }
+
+    .contact-form-note {
+      font-family: 'Jost', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--muted);
+      margin: 0.15rem 0 0;
+    }
+
+    .contact-direct {
+      margin-top: 2.25rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border);
+      max-width: 480px;
+    }
+
+    .contact-direct-label {
+      font-family: 'Jost', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .contact-direct .contact-email { margin-top: 0.9rem; }
+
     /* ── FOOTER ────────────────────────────────────────── */
     footer {
       border-top: 1px solid var(--border);
@@ -1262,6 +1323,11 @@
         gap: 0.75rem;
         font-size: 13px;
       }
+
+      .contact-form .btn {
+        align-self: stretch;
+        text-align: center;
+      }
     }
   </style>
 </head>
@@ -1312,7 +1378,7 @@
               <li>AI assistant setup</li>
               <li>Invoicing and email automation</li>
               <li>Custom builds when nothing fits</li>
-              <li>Meets across the Lower Mainland</li>
+              <li>Meets across the Lower Mainland, remote across Canada</li>
             </ul>
           </div>
         </div>
@@ -1350,7 +1416,7 @@
         </div>
         <div class="safety-row">
           <h3>Someone local to set it up</h3>
-          <p>We meet in person anywhere in the Lower Mainland and do the setup with you.</p>
+          <p>We meet in person anywhere in the Lower Mainland, work remotely across Canada, and do the setup with you.</p>
         </div>
       </div>
     </div>
@@ -1419,7 +1485,7 @@
 
         <div class="step reveal">
           <h3><span class="step-num">01</span>Meet</h3>
-          <p>In person anywhere in the Lower Mainland, or by phone. We find the task costing you the most time.</p>
+          <p>In person anywhere in the Lower Mainland, or over a 15-minute call anywhere in Canada. We find the task costing you the most time.</p>
         </div>
 
         <div class="step reveal reveal-d1">
@@ -1463,14 +1529,26 @@
     <div class="wrap">
       <p class="section-label reveal">Get In Touch</p>
       <h2 class="section-headline reveal">Start with a conversation.</h2>
-      <p class="section-body reveal reveal-d1">A short call, or a coffee in the Lower Mainland, about where your time goes. If AI isn't a fit, we'll say so.</p>
+      <p class="section-body reveal reveal-d1">A short call from anywhere in Canada, or a coffee in the Lower Mainland, about where your time goes. If AI isn't a fit, we'll say so.</p>
       <div class="reveal reveal-d2">
-        <a href="mailto:tyson@arbutuslabs.ca" class="contact-email">tyson@arbutuslabs.ca</a>
-        <a href="tel:+12369791818" class="contact-phone-btn">Call or text (236) 979-1818</a>
-        <p class="contact-meta">
-          <a href="tel:+12369791818">(236) 979-1818</a> &middot; call or text<br />
-          Vancouver, BC &middot; serving the Lower Mainland
-        </p>
+        <form class="contact-form" id="contact-form" data-endpoint="https://script.google.com/macros/s/AKfycbyiezT-Ne0epvk2WkxsApBeJNvUi5ihBRMElowSNRrBGVNM1crvsPYXJJKpA6u-YSwq/exec">
+          <input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required />
+          <input type="text" name="contact" placeholder="Email or phone number" aria-label="Email or phone number" required />
+          <input type="hidden" name="page" value="home" />
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
+          <button type="submit" class="btn">Request a quick call</button>
+          <p class="contact-form-note" id="contact-form-status" aria-live="polite">I'll reach out the same day to find 15 minutes.</p>
+        </form>
+
+        <div class="contact-direct">
+          <p class="contact-direct-label">Or reach me directly</p>
+          <a href="mailto:tyson@arbutuslabs.ca" class="contact-email">tyson@arbutuslabs.ca</a>
+          <a href="tel:+12369791818" class="contact-phone-btn">Call or text (236) 979-1818</a>
+          <p class="contact-meta">
+            <a href="tel:+12369791818">(236) 979-1818</a> &middot; call or text<br />
+            Vancouver, BC &middot; in person in the Lower Mainland, remote across Canada
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -1480,14 +1558,14 @@
     <div class="wrap">
       <div>
         <div class="wordmark">ARBUTUS LABS</div>
-        <p class="footer-tagline">AI assistant setup for businesses in the Lower Mainland.</p>
+        <p class="footer-tagline">AI assistant setup for businesses in the Lower Mainland and across Canada.</p>
       </div>
       <div class="footer-contact">
         <a href="mailto:tyson@arbutuslabs.ca">tyson@arbutuslabs.ca</a>
         <a href="tel:+12369791818">(236) 979-1818</a>
         <a href="https://www.linkedin.com/company/arbutus-lab/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="terms.html">Terms of Service</a>
-        <span>Vancouver, BC &middot; Serving the Lower Mainland</span>
+        <span>Vancouver, BC &middot; In person in the Lower Mainland, remote across Canada</span>
         <span>&copy; 2026 Arbutus Labs</span>
       </div>
     </div>
@@ -1671,6 +1749,33 @@
         transport_type: 'beacon'
       });
     });
+  </script>
+  <script>
+    (function () {
+      var form = document.getElementById('contact-form');
+      if (!form) return;
+      var btn = form.querySelector('button[type="submit"]');
+      var status = document.getElementById('contact-form-status');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var endpoint = form.getAttribute('data-endpoint');
+        if (!endpoint || endpoint === 'APPS_SCRIPT_URL') return;
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+        fetch(endpoint, { method: 'POST', mode: 'no-cors', body: new FormData(form) })
+          .then(function () {
+            if (typeof gtag === 'function') gtag('event', 'contact_form_submit');
+            form.reset();
+            btn.textContent = 'Sent';
+            status.textContent = "Got it \u2014 I'll reach out today.";
+          })
+          .catch(function () {
+            btn.disabled = false;
+            btn.textContent = 'Request a quick call';
+            status.textContent = 'Something went wrong \u2014 email tyson@arbutuslabs.ca or call (236) 979-1818.';
+          });
+      });
+    })();
   </script>
 </body>
 </html>
