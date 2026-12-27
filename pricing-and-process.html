@@ -241,6 +241,7 @@
     @media (max-width: 760px) {
       body { font-weight: 400; }
       p { text-wrap: pretty; }
+      .section-headline { text-wrap: balance; }
       :target { scroll-margin-top: 56px; }
       .wrap { padding: 0 1.5rem; }
 
@@ -421,9 +422,9 @@
       <a href="index.html" aria-label="Arbutus Labs home"><img src="assets/logo-nav.png" alt="Arbutus Labs, AI consulting and automation in Vancouver, BC" width="96" height="48" /></a>
       <div class="nav-links">
         <a href="index.html#process">How It Works</a>
-        <a href="index.html#case">Example</a>
+        <a href="ai-assistant-hauling-case-study.html">Example</a>
         <a href="#pricing">Pricing</a>
-        <a href="#contact" class="btn">Request a quick call</a>
+        <a href="#contact" class="btn">Get free advice</a>
       </div>
     </div>
   </nav>
@@ -433,7 +434,7 @@
       <p class="section-label">Pricing &amp; Process</p>
       <h1>How AI assistant setup works, <em>and what it costs.</em></h1>
       <p class="lede">I pick the one task worth automating first, build it, and test it on your real work. You pay in phases. Each phase is its own decision, so you only move on when the last one is paying off.</p>
-      <a href="#contact" class="btn">Request a quick call</a>
+      <a href="#contact" class="btn">Get free advice</a>
       <a href="#pricing" class="text-link">See pricing</a>
     </div>
   </header>
@@ -541,8 +542,8 @@
   <section class="contact-section" id="contact">
     <div class="wrap">
       <p class="section-label">Get In Touch</p>
-      <h2 class="section-headline">Start with a conversation.</h2>
-      <p class="section-body">A short call from anywhere in Canada, or a coffee in the Lower Mainland, about how your business runs and where an assistant could take work off your hands. If it is not a fit, I'll say so.</p>
+      <h2 class="section-headline">Let's see what's possible for you.</h2>
+      <p class="section-body">A short call from anywhere in Canada, or a coffee in the Lower Mainland, about how your business runs and where an assistant could take work off your hands. If there's a simpler fix than AI, I'll point you to it.</p>
       <div>
         <form class="contact-form" id="contact-form" data-endpoint="https://script.google.com/macros/s/AKfycbyiezT-Ne0epvk2WkxsApBeJNvUi5ihBRMElowSNRrBGVNM1crvsPYXJJKpA6u-YSwq/exec">
           <label for="cf-name">Your name</label>
@@ -551,8 +552,8 @@
           <input type="text" id="cf-contact" name="contact" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" required />
           <input type="hidden" name="page" value="pricing" />
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
-          <button type="submit" class="btn">Request a quick call</button>
-          <p class="contact-form-note" id="contact-form-status" aria-live="polite">I'll reach out the same day to find 15 minutes.</p>
+          <button type="submit" class="btn">Get free advice</button>
+          <p class="contact-form-note" id="contact-form-status" aria-live="polite">I'll reach out the same day to set up a free <span style="white-space:nowrap">15-minute</span> chat.</p>
         </form>
 
         <div class="contact-direct">
@@ -575,7 +576,7 @@
   <div class="action-bar" id="action-bar">
     <a href="tel:+12369791818">Call</a>
     <a href="sms:+12369791818">Text</a>
-    <a href="#contact" class="primary">Request a quick call</a>
+    <a href="#contact" class="primary">Get free advice</a>
   </div>
 
   <footer>
@@ -627,7 +628,7 @@
           })
           .catch(function () {
             btn.disabled = false;
-            btn.textContent = 'Request a quick call';
+            btn.textContent = 'Get free advice';
             status.textContent = 'Something went wrong \u2014 email tyson@arbutuslabs.ca or call (236) 979-1818.';
           });
       });

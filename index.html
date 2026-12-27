@@ -674,17 +674,7 @@
       line-height: 1.7;
     }
 
-    /* ── SUBSECTIONS & EXAMPLE LIST ────────────────────── */
-    .subsection {
-      margin-top: 4.5rem;
-      padding-top: 3.5rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .subsection > .section-label {
-      margin-bottom: 2rem;
-    }
-
+    /* ── EXAMPLE LIST ──────────────────────────────────── */
     .example-list {
       display: grid;
     }
@@ -764,6 +754,13 @@
       max-width: 760px;
     }
 
+    .section-body + .safety-rows { margin-top: 2rem; }
+
+    #what .section-headline {
+      margin-bottom: 1.5rem;
+      text-wrap: balance;
+    }
+
     .safety-row {
       display: grid;
       grid-template-columns: 220px 1fr;
@@ -809,87 +806,6 @@
     .who-list > div:hover {
       color: var(--accent);
       padding-left: 0.75rem;
-    }
-
-    /* ── CASE STUDY ────────────────────────────────────── */
-    .case-study {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 3.5rem;
-    }
-
-    .case-study-label {
-      font-family: 'Jost', sans-serif;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1.5rem;
-    }
-
-    .case-quote {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-weight: 500;
-      font-size: 30px;
-      line-height: 1.3;
-      color: var(--primary);
-      max-width: 20em;
-      margin-bottom: 2.5rem;
-    }
-
-    .case-study-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr 1fr;
-      gap: 2.5rem;
-    }
-
-    .case-study-col h4 {
-      font-family: 'Jost', sans-serif;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--primary);
-      margin-bottom: 0.6rem;
-    }
-
-    .case-study-col p {
-      font-family: 'Jost', sans-serif;
-      font-size: 15px;
-      font-weight: 300;
-      color: var(--muted);
-      line-height: 1.7;
-    }
-
-    .case-intro {
-      margin-bottom: 2.5rem;
-    }
-
-    .case-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2.5rem;
-      margin-top: 3rem;
-      padding-top: 2.5rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .case-stat-metric {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 32px;
-      font-weight: 500;
-      color: var(--primary);
-      line-height: 1;
-      margin-bottom: 0.6rem;
-    }
-
-    .case-stat-label {
-      font-family: 'Jost', sans-serif;
-      font-size: 14px;
-      font-weight: 300;
-      color: var(--muted);
-      line-height: 1.6;
     }
 
     /* ── WHAT MAKES US DIFFERENT ───────────────────────── */
@@ -1243,22 +1159,14 @@
         border-top: 1px solid var(--border);
       }
 
-      .case-study-grid {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-
       .steps { grid-template-columns: 1fr; gap: 2.5rem; }
 
-      .case-stats {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
     }
 
     @media (max-width: 640px) {
       body { font-weight: 400; }
       p, blockquote { text-wrap: pretty; }
+      .section-headline { text-wrap: balance; }
 
       .wrap { padding: 0 1.5rem; }
 
@@ -1269,10 +1177,6 @@
       :target { scroll-margin-top: 56px; }
 
       .site-bg { display: none; }
-
-      /* These repeat the hero and the case study columns */
-      #what,
-      .case-stats { display: none; }
 
       /* nav: one row, every page link visible. The CTA lives in .action-bar */
       nav {
@@ -1525,28 +1429,13 @@
 
       .section-body,
       .safety-row p,
-      .step p,
-      .case-study-col p {
+      .step p {
         font-size: 16px;
         font-weight: 400;
         line-height: 1.6;
       }
 
       .system-intro { margin-bottom: 2.5rem; }
-
-      .case-intro { margin-bottom: 1.75rem; }
-
-      .case-study { padding: 1.75rem 1.5rem; }
-
-      .case-study-grid { gap: 1.5rem; }
-
-      .case-study-label,
-      .case-study-col h4 {
-        font-size: 13px;
-        letter-spacing: 0.08em;
-      }
-
-      .case-quote { font-size: 24px; }
 
       .steps { gap: 1.75rem; }
 
@@ -1728,9 +1617,9 @@
       <a href="#top" aria-label="Back to top"><img src="assets/logo-nav.png" alt="Arbutus Labs, AI assistant setup in Vancouver, BC" width="96" height="48" /></a>
       <div class="nav-links">
         <a href="#process">How It Works</a>
-        <a href="#case">Example</a>
+        <a href="ai-assistant-hauling-case-study.html">Example</a>
         <a href="pricing-and-process.html">Pricing</a>
-        <a href="#contact" class="btn">Request a quick call</a>
+        <a href="#contact" class="btn">Get free advice</a>
       </div>
     </div>
   </nav>
@@ -1744,7 +1633,7 @@
           <h1 class="reveal">I set up AI assistants that handle the paperwork, <em>in the tools you already use.</em></h1>
           <p class="reveal reveal-d1">I'm Tyson Chernen, in Vancouver. I meet in person across the Lower Mainland and work remotely across Canada. Tell me the task that eats your week. I set it up, test it on your real work, and nothing goes out until you approve it.</p>
           <div class="reveal reveal-d2">
-            <a href="#contact" class="btn">Request a quick call</a>
+            <a href="#contact" class="btn">Get free advice</a>
             <a href="#process" class="text-link">See how it works</a>
           </div>
         </div>
@@ -1786,15 +1675,15 @@
         <div class="reviews-grid reveal reveal-d1">
           <figure class="review-card">
             <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <blockquote>Tyson helped us with automating our invoice and quoting system and it has already reduced administrative efforts by more than we could have ever expected! He is a great communicator who was able to meet both in person and virtually. Would highly recommend his services!</blockquote>
-            <button type="button" class="review-more" aria-expanded="false">Read full review</button>
-            <figcaption>Duncan Woods <span>Google review</span></figcaption>
-          </figure>
-          <figure class="review-card">
-            <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
             <blockquote>Tyson is the real deal. I run Blossom Landscaping, and I'm not a tech guy. I just wanted AI to save me time without a headache. Tyson got it right away. He learned how we actually run things and set us up with tools that fit our business instead of some cookie-cutter package. He's fast, knows his stuff inside and out, and explains it so it makes sense. You can tell he's ahead of the curve on this AI stuff. If you own a small business and you're wondering whether AI is worth it, stop wondering and call Tyson. 10/10.</blockquote>
             <button type="button" class="review-more" aria-expanded="false">Read full review</button>
             <figcaption>Blossom Landscaping <span>Google review</span></figcaption>
+          </figure>
+          <figure class="review-card">
+            <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>Tyson helped us with automating our invoice and quoting system and it has already reduced administrative efforts by more than we could have ever expected! He is a great communicator who was able to meet both in person and virtually. Would highly recommend his services!</blockquote>
+            <button type="button" class="review-more" aria-expanded="false">Read full review</button>
+            <figcaption>Duncan Woods <span>Google review</span></figcaption>
           </figure>
           <figure class="review-card">
             <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
@@ -1809,77 +1698,29 @@
     </div>
   </div>
 
-  <!-- THE PROBLEM -->
-  <section id="problem">
-    <div class="wrap">
-      <p class="section-label reveal">Where I Start</p>
-      <h2 class="section-headline reveal">Most people come to me for one of these.</h2>
-      <div class="safety-rows reveal reveal-d1">
-        <div class="safety-row">
-          <h3>Invoicing from email</h3>
-          <p>I draft the invoice from the job email, in your template. You approve it before it goes out. Overdue invoices get flagged.</p>
-        </div>
-        <div class="safety-row">
-          <h3>Email, texts and scheduling</h3>
-          <p>Replies drafted, appointments booked, reminders set. You approve what gets sent.</p>
-        </div>
-        <div class="safety-row">
-          <h3>Paper tickets and BOLs</h3>
-          <p>If you still bill from paper BOLs or tickets, I set up your weekly invoice from photos of them, priced the way you already price. You approve it before it goes out.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHAT WE DO -->
-  <section class="tinted" id="what">
+  <!-- WHAT I DO -->
+  <section id="what">
     <div class="wrap">
       <p class="section-label reveal">What I Do</p>
       <h2 class="section-headline reveal">I pick the tool, set it up, and fit it to your work.</h2>
-      <p class="section-body reveal reveal-d1">I find the right AI tool for your business, set it up around your workflow, and use your templates and rules. If nothing off the shelf fits, I build it.</p>
-
-      <p class="cap-note reveal reveal-d2">Nothing gets sent until you approve it.</p>
-    </div>
-  </section>
-
-  <!-- EXAMPLE -->
-  <section id="case">
-    <div class="wrap">
-      <p class="section-label reveal">Example</p>
-      <div class="case-study reveal">
-        <div class="case-study-label">A Lower Mainland hauler</div>
-        <p class="case-quote">Paper BOLs in, finished invoice out. You approve it.</p>
-        <div class="case-study-grid">
-          <div class="case-study-col">
-            <h4>The problem</h4>
-            <p>The week's loads came back as paper BOLs. The weekly invoice was built by hand from those tickets, after the driving was done.</p>
-          </div>
-          <div class="case-study-col">
-            <h4>What I set up</h4>
-            <p>The drivers or the owner snap photos of the paper BOLs. The assistant reads them and builds the weekly invoice, priced the way the company already prices.</p>
-          </div>
-          <div class="case-study-col">
-            <h4>The result</h4>
-            <p>The owner reviews the weekly invoice and approves it before anything goes out.</p>
-          </div>
+      <p class="section-body reveal reveal-d1">Most people start with one of these. If nothing off the shelf fits, I build it.</p>
+      <div class="safety-rows reveal reveal-d1">
+        <div class="safety-row">
+          <h3>Invoicing from email</h3>
+          <p>I draft the invoice from the job email, in your template. Overdue invoices get flagged.</p>
         </div>
-        <div class="case-stats">
-          <div class="case-stat">
-            <div class="case-stat-metric">BOL photos</div>
-            <div class="case-stat-label">snapped by the drivers or the owner</div>
-          </div>
-          <div class="case-stat">
-            <div class="case-stat-metric">Weekly invoice</div>
-            <div class="case-stat-label">built from those photos, priced their way</div>
-          </div>
-          <div class="case-stat">
-            <div class="case-stat-metric">Owner approval</div>
-            <div class="case-stat-label">before anything goes out</div>
-          </div>
+        <div class="safety-row">
+          <h3>Email, texts and scheduling</h3>
+          <p>Replies drafted, appointments booked, reminders set.</p>
+        </div>
+        <div class="safety-row">
+          <h3>Paper tickets and BOLs</h3>
+          <p>If you still bill from paper, I set up your weekly invoice from photos of your tickets, priced the way you already price.</p>
         </div>
       </div>
-      <div class="reveal" style="margin-top:2.5rem">
-        <a href="ai-assistant-hauling-case-study.html" class="text-link" style="margin-left:0">Read the full example: an AI assistant for a hauling company</a>
+      <p class="cap-note reveal reveal-d2">Nothing goes out until you approve it.</p>
+      <div class="reveal" style="margin-top:1.5rem">
+        <a href="ai-assistant-hauling-case-study.html" class="text-link" style="margin-left:0">See an example: an AI assistant for a hauling company</a>
       </div>
     </div>
   </section>
@@ -1909,23 +1750,7 @@
 
       </div>
 
-      <div class="subsection reveal reveal-d1">
-        <p class="section-label">You Stay In Control</p>
-        <div class="safety-rows">
-          <div class="safety-row">
-            <h3>You approve everything</h3>
-            <p>The assistant drafts. You decide what gets sent.</p>
-          </div>
-          <div class="safety-row">
-            <h3>Your data stays yours</h3>
-            <p>It runs on accounts you already own, and is never used to train AI models.</p>
-          </div>
-          <div class="safety-row">
-            <h3>You keep using what I built</h3>
-            <p>Your accounts and your data stay yours. After full payment, you can keep using the setup if we stop working together.</p>
-          </div>
-        </div>
-      </div>
+      <p class="section-body reveal reveal-d1" style="margin-top:2.5rem">It all runs on accounts you already own, and your data is never used to train AI models.</p>
 
       <div class="reveal" style="margin-top:2.5rem">
         <a href="pricing-and-process.html" class="text-link" style="margin-left:0">See pricing and process</a>
@@ -1937,8 +1762,8 @@
   <section class="contact-section" id="contact">
     <div class="wrap">
       <p class="section-label reveal">Get In Touch</p>
-      <h2 class="section-headline reveal">Start with a conversation.</h2>
-      <p class="section-body reveal reveal-d1">A short call from anywhere in Canada, or a coffee in the Lower Mainland, about where your time goes. If AI isn't a fit, I'll say so.</p>
+      <h2 class="section-headline reveal">Let's see what's possible for you.</h2>
+      <p class="section-body reveal reveal-d1">A short call from anywhere in Canada, or a coffee in the Lower Mainland, about where your time goes. If there's a simpler fix than AI, I'll point you to it.</p>
       <div class="reveal reveal-d2">
         <form class="contact-form" id="contact-form" data-endpoint="https://script.google.com/macros/s/AKfycbyiezT-Ne0epvk2WkxsApBeJNvUi5ihBRMElowSNRrBGVNM1crvsPYXJJKpA6u-YSwq/exec">
           <label for="cf-name">Your name</label>
@@ -1947,8 +1772,8 @@
           <input type="text" id="cf-contact" name="contact" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" required />
           <input type="hidden" name="page" value="home" />
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
-          <button type="submit" class="btn">Request a quick call</button>
-          <p class="contact-form-note" id="contact-form-status" aria-live="polite">I'll reach out the same day to find 15 minutes.</p>
+          <button type="submit" class="btn">Get free advice</button>
+          <p class="contact-form-note" id="contact-form-status" aria-live="polite">I'll reach out the same day to set up a free <span style="white-space:nowrap">15-minute</span> chat.</p>
         </form>
 
         <div class="contact-direct">
@@ -1971,7 +1796,7 @@
   <div class="action-bar" id="action-bar">
     <a href="tel:+12369791818">Call</a>
     <a href="sms:+12369791818">Text</a>
-    <a href="#contact" class="primary">Request a quick call</a>
+    <a href="#contact" class="primary">Get free advice</a>
   </div>
 
   <!-- FOOTER -->
@@ -2075,7 +1900,7 @@
       }
 
       // Denser, warmer fields on the technical sections' beige bands
-      for (const id of ['tsp-system', 'tsp-case', 'tsp-process']) {
+      for (const id of ['tsp-process']) {
         if (!document.getElementById(id)) continue;
         const sectionField = await tsParticles.load({
           id,
@@ -2199,7 +2024,7 @@
           })
           .catch(function () {
             btn.disabled = false;
-            btn.textContent = 'Request a quick call';
+            btn.textContent = 'Get free advice';
             status.textContent = 'Something went wrong \u2014 email tyson@arbutuslabs.ca or call (236) 979-1818.';
           });
       });
