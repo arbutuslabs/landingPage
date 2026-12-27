@@ -81,6 +81,9 @@
     .nav-links .btn { padding: 0.6rem 1.4rem; color: var(--bg); }
     .nav-links .btn:hover { transform: none; box-shadow: none; color: var(--bg); }
 
+    /* In the header on wide screens only */
+    .nav-links .nav-phone { display: none; }
+
     /* BUTTONS */
     .btn {
       display: inline-block; background: var(--primary); color: var(--bg);
@@ -413,6 +416,74 @@
     }
 
     @media (prefers-reduced-motion: reduce) { .action-bar { transition: none !important; } }
+
+    /* TABLET AND UP */
+    @media (min-width: 761px) {
+      body { font-weight: 400; }
+      p, blockquote { text-wrap: pretty; }
+      .section-label { font-size: 13px; letter-spacing: 0.1em; margin-bottom: 1.1rem; }
+      .section-headline { font-size: 42px; line-height: 1.18; margin-bottom: 1.5rem; text-wrap: balance; }
+      .section-body { font-size: 18px; font-weight: 400; line-height: 1.6; }
+      .btn { font-size: 15px; letter-spacing: 0.04em; padding: 1rem 2rem; }
+      .text-link { font-size: 16px; letter-spacing: 0.01em; text-transform: none; color: var(--link); }
+
+      nav .wrap { padding-top: 0.9rem; padding-bottom: 0.9rem; }
+      .nav-links { gap: 2rem; }
+      .nav-links a {
+        padding: 0.7rem 0;
+        font-size: 15px;
+        letter-spacing: 0.01em;
+        text-transform: none;
+        white-space: nowrap;
+        color: var(--primary);
+      }
+      .nav-links a:not(.btn):hover { color: var(--link); }
+      .nav-links .btn { padding: 0.75rem 1.4rem; color: var(--bg); }
+      :target { scroll-margin-top: 80px; }
+
+      .contact-form label { font-size: 16px; }
+      .contact-form input[type="text"] { min-height: 54px; font-size: 17px; font-weight: 400; border-color: var(--field); }
+      .contact-form-note { font-size: 16px; font-weight: 400; }
+      .contact-direct-label { font-size: 13px; letter-spacing: 0.1em; }
+      .contact-direct .contact-email { margin: 0.9rem 0 0.75rem; padding: 0; border: 0; font-size: 28px; }
+      .contact-meta { font-size: 16px; font-weight: 400; line-height: 1.7; }
+      .contact-meta a { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 500; color: var(--primary); }
+      .contact-meta a:hover { color: var(--accent); }
+
+      footer { padding: 2.5rem 0; }
+      .footer-tagline, .footer-contact { font-size: 15px; font-weight: 400; }
+
+      .page-hero p.lede { font-size: 19px; font-weight: 400; line-height: 1.6; color: var(--primary); margin-bottom: 2.1rem; }
+      .steps p, .card p, .faq details p { font-size: 17px; line-height: 1.6; }
+      .steps h3, .card h3 { font-size: 26px; line-height: 1.2; }
+      .faq summary { font-size: 24px; }
+      .price-table th { font-size: 13px; letter-spacing: 0.1em; }
+      .price-table td { font-size: 17px; }
+      .price-table td.price { font-size: 25px; }
+      .price-note { font-size: 16px; line-height: 1.6; }
+    }
+
+    /* DESKTOP */
+    @media (min-width: 901px) {
+      .nav-links .nav-phone { display: block; }
+      .nav-links .nav-phone { padding-left: 2rem; border-left: 1px solid var(--border); }
+
+      section { padding: 5rem 0; }
+      .contact-section { padding: 5rem 0 6rem; }
+
+      /* contact: form on the left, direct details in a panel on the right */
+      #contact .wrap > div:last-child {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 4rem;
+        align-items: start;
+        margin-top: 2.25rem;
+      }
+      .contact-form { max-width: none; margin: 0; }
+      .contact-direct { max-width: none; margin: 0; padding: 2rem; border: 1px solid var(--border); background: var(--tint); }
+
+      .page-hero { padding: 4.5rem 0 3.5rem; }
+    }
   </style>
 </head>
 <body>
@@ -424,6 +495,7 @@
         <a href="index.html#process">How It Works</a>
         <a href="ai-assistant-hauling-case-study.html">Example</a>
         <a href="#pricing">Pricing</a>
+        <a href="tel:+12369791818" class="nav-phone">(236) 979-1818</a>
         <a href="#contact" class="btn">Get free advice</a>
       </div>
     </div>

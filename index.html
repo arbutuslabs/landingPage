@@ -88,7 +88,7 @@
       left: 0;
       width: 100%;
       height: 110vh;
-      background-image: url('assets/background.png');
+      background-image: url('assets/background.jpg');
       background-size: cover;
       background-position: 70% top;
       background-repeat: no-repeat;
@@ -183,6 +183,9 @@
       transform: none;
       box-shadow: none;
     }
+
+    /* In the header on wide screens only */
+    .nav-links .nav-phone { display: none; }
 
     /* ── BUTTONS & LINKS ───────────────────────────────── */
     .btn {
@@ -1034,52 +1037,6 @@
 
     .footer-contact a:hover { color: var(--primary); }
 
-    /* ── PARTICLE NETWORK (site-wide, behind content) ── */
-    /* Mask keeps particles strong in the margins, faint under the text column */
-    #tsparticles canvas {
-      pointer-events: none !important;
-      -webkit-mask-image: linear-gradient(to right,
-        black 0%, black 10%,
-        rgba(0, 0, 0, 0.22) 26%,
-        rgba(0, 0, 0, 0.22) 74%,
-        black 90%, black 100%);
-      mask-image: linear-gradient(to right,
-        black 0%, black 10%,
-        rgba(0, 0, 0, 0.22) 26%,
-        rgba(0, 0, 0, 0.22) 74%,
-        black 90%, black 100%);
-    }
-
-    /* In-section particle layers: beige background → particles → text */
-    .tinted-particles {
-      position: relative;
-    }
-
-    .tinted-particles > .wrap {
-      position: relative;
-      z-index: 1;
-    }
-
-    .section-particles {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-    }
-
-    .section-particles canvas {
-      pointer-events: none !important;
-      -webkit-mask-image: linear-gradient(to right,
-        black 0%, black 10%,
-        rgba(0, 0, 0, 0.35) 26%,
-        rgba(0, 0, 0, 0.35) 74%,
-        black 90%, black 100%);
-      mask-image: linear-gradient(to right,
-        black 0%, black 10%,
-        rgba(0, 0, 0, 0.35) 26%,
-        rgba(0, 0, 0, 0.35) 74%,
-        black 90%, black 100%);
-    }
-
     /* ── SCROLL REVEAL ────────────────────────────────── */
     .reveal {
       opacity: 0;
@@ -1601,13 +1558,133 @@
       .nav-links a { padding: 0 0.4rem; font-size: 13px; }
       .action-bar a { font-size: 15px; }
     }
+
+    /* ── TABLET AND UP ─────────────────────────────────── */
+    @media (min-width: 641px) {
+      body { font-weight: 400; }
+      p, blockquote { text-wrap: pretty; }
+      .section-label { font-size: 13px; letter-spacing: 0.1em; margin-bottom: 1.1rem; }
+      .section-headline { font-size: 42px; line-height: 1.18; margin-bottom: 1.5rem; text-wrap: balance; }
+      .section-body { font-size: 18px; font-weight: 400; line-height: 1.6; }
+      .btn { font-size: 15px; letter-spacing: 0.04em; padding: 1rem 2rem; }
+      .text-link { font-size: 16px; letter-spacing: 0.01em; text-transform: none; color: var(--link); }
+
+      nav .wrap { padding-top: 0.9rem; padding-bottom: 0.9rem; }
+      .nav-links { gap: 2rem; }
+      .nav-links a {
+        padding: 0.7rem 0;
+        font-size: 15px;
+        letter-spacing: 0.01em;
+        text-transform: none;
+        white-space: nowrap;
+        color: var(--primary);
+      }
+      .nav-links a:not(.btn):hover { color: var(--link); }
+      .nav-links .btn { padding: 0.75rem 1.4rem; color: var(--bg); }
+      :target { scroll-margin-top: 80px; }
+
+      .contact-form label { font-size: 16px; }
+      .contact-form input[type="text"] { min-height: 54px; font-size: 17px; font-weight: 400; border-color: var(--field); }
+      .contact-form-note { font-size: 16px; font-weight: 400; }
+      .contact-direct-label { font-size: 13px; letter-spacing: 0.1em; }
+      .contact-direct .contact-email { margin: 0.9rem 0 0.75rem; padding: 0; border: 0; font-size: 28px; }
+      .contact-meta { font-size: 16px; font-weight: 400; line-height: 1.7; }
+      .contact-meta a { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 500; color: var(--primary); }
+      .contact-meta a:hover { color: var(--accent); }
+
+      footer { padding: 2.5rem 0; }
+      .footer-tagline, .footer-contact { font-size: 15px; font-weight: 400; }
+
+      .reviews-link a { font-size: 16px; letter-spacing: 0.01em; text-transform: none; color: var(--link); }
+
+      .hero-left .reveal,
+      .hero-right.reveal { opacity: 1; transform: none; transition: none; }
+      .hero-left p { font-size: 19px; font-weight: 400; line-height: 1.6; color: var(--primary); max-width: 31em; margin-bottom: 2.1rem; }
+
+      /* the list repeats What I Do */
+      .profile-card ul,
+      .profile-card .card-divider,
+      .profile-card .card-title-right br { display: none; }
+      .m-sep { display: inline; }
+      .hero-photo { height: auto; aspect-ratio: 1 / 1.12; object-position: center 12%; }
+      .profile-card { padding: 1rem 1.25rem 1.1rem; }
+      .profile-card .card-name { font-size: 25px; line-height: 1.2; }
+      .profile-card .card-title { display: block; margin: 0.15rem 0 0; }
+      .profile-card .card-title-left { font-size: 15px; letter-spacing: 0.01em; text-transform: none; color: var(--link); }
+      .profile-card .card-title-right { display: block; font-size: 15px; font-weight: 400; letter-spacing: 0; text-align: left; }
+
+      .clients-grid { grid-template-columns: repeat(5, 1fr); }
+      .client-logo { max-width: 100%; opacity: 0.8; }
+      .clients-caption { font-size: 16px; font-weight: 400; }
+
+      /* reviews: the first one leads, the other two stack beside it */
+      .reviews-grid { grid-template-columns: 1.15fr 1fr; gap: 1.25rem; }
+      .review-card { padding: 1.75rem; }
+      .review-card blockquote { font-size: 16.5px; font-weight: 400; line-height: 1.6; }
+      .review-card:first-child { grid-row: span 2; background: var(--tint); padding: 2.5rem; }
+      .review-card:first-child blockquote { font-family: 'Cormorant Garamond', serif; font-size: 27px; font-weight: 500; line-height: 1.38; }
+      .review-card:first-child .review-stars { font-size: 19px; margin-bottom: 1.4rem; }
+      .review-card figcaption { font-size: 16px; letter-spacing: 0.01em; }
+      .review-card figcaption span { font-size: 14px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+
+      .safety-row h3 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; line-height: 1.2; }
+      .safety-row p,
+      .step p { font-size: 17px; font-weight: 400; line-height: 1.6; }
+      .step h3 { font-size: 19px; }
+      .step h3 .step-num { font-size: 17px; }
+      #process .section-body { max-width: none; }
+    }
+
+    /* ── TABLET AND SMALL LAPTOP ───────────────────────── */
+    @media (min-width: 641px) and (max-width: 1100px) {
+      .hero-left h1 { font-size: 48px; }
+      .review-card:first-child { padding: 1.75rem; }
+      .review-card:first-child blockquote { font-size: 23px; }
+    }
+
+    /* ── DESKTOP ───────────────────────────────────────── */
+    @media (min-width: 901px) {
+      .nav-links .nav-phone { display: block; }
+      .nav-links .nav-phone { padding-left: 2rem; border-left: 1px solid var(--border); }
+
+      section { padding: 5rem 0; }
+      .contact-section { padding: 5rem 0 6rem; }
+
+      /* contact: form on the left, direct details in a panel on the right */
+      #contact .wrap > div:last-child {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 4rem;
+        align-items: start;
+        margin-top: 2.25rem;
+      }
+      .contact-form { max-width: none; margin: 0; }
+      .contact-direct { max-width: none; margin: 0; padding: 2rem; border: 1px solid var(--border); background: var(--tint); }
+
+      .hero { padding: 4rem 0 1rem; }
+      .hero-grid { align-items: center; gap: 4.5rem; }
+      .hero-left h1 { max-width: 640px; line-height: 1.08; }
+      .clients-section { padding: 2.75rem 0 0; }
+      .clients-grid { padding-top: 1.75rem; }
+      .reviews-section { padding: 4rem 0 0; }
+
+      /* What I Do: the pitch on the left, the services on the right */
+      #what .wrap {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        grid-template-rows: repeat(4, auto) 1fr;
+        column-gap: 5rem;
+      }
+      #what .wrap > * { grid-column: 1; }
+      #what .safety-rows { grid-column: 2; grid-row: 1 / span 5; margin: 0; }
+      #what .safety-row { grid-template-columns: 1fr; gap: 0.4rem; padding: 1.6rem 0; }
+      #what .cap-note { margin-top: 1.5rem; font-size: 25px; }
+    }
   </style>
 </head>
 <body>
 
   <div class="site-bg"></div>
-
-  <div id="tsparticles" aria-hidden="true"></div>
 
   <div id="page">
   <!-- NAV -->
@@ -1618,6 +1695,7 @@
         <a href="#process">How It Works</a>
         <a href="ai-assistant-hauling-case-study.html">Example</a>
         <a href="pricing-and-process.html">Pricing</a>
+        <a href="tel:+12369791818" class="nav-phone">(236) 979-1818</a>
         <a href="#contact" class="btn">Get free advice</a>
       </div>
     </div>
@@ -1725,8 +1803,7 @@
   </section>
 
   <!-- HOW IT WORKS -->
-  <section class="tinted tinted-particles" id="process">
-    <div class="section-particles" id="tsp-process" aria-hidden="true"></div>
+  <section class="tinted" id="process">
     <div class="wrap">
       <p class="section-label reveal">How It Works</p>
       <h2 class="section-headline reveal">One task at a time.</h2>
@@ -1819,166 +1896,6 @@
   </div><!-- end #page -->
 
   <script>
-    // ── Particle network in Under The Hood (desktop, motion-ok only) ──
-    window.addEventListener('DOMContentLoaded', async () => {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      if (window.matchMedia('(max-width: 640px)').matches) return;
-
-      // Fetched here, not in a script tag, so phones never download it
-      await new Promise((done) => {
-        const lib = document.createElement('script');
-        lib.src = 'https://cdn.jsdelivr.net/npm/@tsparticles/slim@3/tsparticles.slim.bundle.min.js';
-        lib.onload = lib.onerror = done;
-        document.head.appendChild(lib);
-      });
-      if (!window.tsParticles || !window.loadSlim) return;
-
-      await loadSlim(tsParticles);
-
-      const baseOptions = (theme) => ({
-        fpsLimit: 60,
-        detectRetina: true,
-        background: { color: 'transparent' },
-        particles: {
-          number: { value: theme.count, density: { enable: true } },
-          color: { value: theme.colors },
-          opacity: { value: { min: 0.15, max: theme.maxOpacity } },
-          size: { value: { min: 1, max: 2.5 } },
-          links: {
-            enable: true,
-            distance: theme.linkDistance,
-            color: theme.linkColor,
-            opacity: theme.linkOpacity,
-            width: 1
-          },
-          move: {
-            enable: true,
-            speed: theme.speed,
-            direction: 'none',
-            outModes: { default: 'out' }
-          }
-        },
-        interactivity: {
-          detectsOn: 'window',
-          events: {
-            onHover: {
-              enable: true,
-              mode: 'grab',
-              parallax: { enable: false }
-            },
-            resize: { enable: true }
-          },
-          modes: {
-            grab: { distance: 110, links: { opacity: theme.grabOpacity } }
-          }
-        }
-      });
-
-      const containers = [];
-
-      // Global sage field behind the whole page
-      const globalField = await tsParticles.load({
-        id: 'tsparticles',
-        options: Object.assign(
-          { fullScreen: { enable: true, zIndex: -1 } },
-          baseOptions({
-            count: 70,
-            colors: ['#5C6B57', '#5C6B57', '#5C6B57', '#B85530'],
-            maxOpacity: 0.4,
-            linkDistance: 140,
-            linkColor: '#8A9584',
-            linkOpacity: 0.22,
-            grabOpacity: 0.32,
-            speed: 0.5
-          })
-        )
-      });
-      if (globalField) {
-        globalField._linkBase = 0.22;
-        containers.push(globalField);
-      }
-
-      // Denser, warmer fields on the technical sections' beige bands
-      for (const id of ['tsp-process']) {
-        if (!document.getElementById(id)) continue;
-        const sectionField = await tsParticles.load({
-          id,
-          options: Object.assign(
-            { fullScreen: { enable: false } },
-            baseOptions({
-              count: 90,
-              colors: ['#B85530', '#5C6B57', '#8A9584'],
-              maxOpacity: 0.5,
-              linkDistance: 150,
-              linkColor: '#B85530',
-              linkOpacity: 0.3,
-              grabOpacity: 0.4,
-              speed: 0.4
-            })
-          )
-        });
-        if (sectionField) {
-          sectionField._linkBase = 0.3;
-          containers.push(sectionField);
-        }
-      }
-
-      if (!containers.length) return;
-
-      const getParticles = () => containers.flatMap(c => c.particles.filter(() => true));
-
-      // ── Scroll impulse: field drifts gently with scroll, then relaxes ──
-      let lastY = window.scrollY;
-      let impulse = 0;
-      window.addEventListener('scroll', () => {
-        const dy = window.scrollY - lastY;
-        lastY = window.scrollY;
-        impulse = Math.max(-2.6, Math.min(2.6, impulse - dy * 0.009));
-      }, { passive: true });
-
-      (function driftTick() {
-        if (Math.abs(impulse) > 0.002) {
-          for (const p of getParticles()) {
-            p.position.y += impulse;
-          }
-          impulse *= 0.92;
-        }
-        requestAnimationFrame(driftTick);
-      })();
-
-      // ── Section bloom: links briefly brighten when a section lands ──
-      let bloomActive = false;
-
-      function bloomNetwork() {
-        if (bloomActive) return;
-        bloomActive = true;
-        const start = performance.now();
-        const duration = 1100;
-        (function bloomTick(now) {
-          const t = Math.min(1, (now - start) / duration);
-          const lift = 0.28 * Math.sin(Math.PI * t);
-          for (const c of containers) {
-            const value = c._linkBase + lift;
-            for (const p of c.particles.filter(() => true)) {
-              if (p.options.links) p.options.links.opacity = value;
-            }
-          }
-          if (t < 1) {
-            requestAnimationFrame(bloomTick);
-          } else {
-            bloomActive = false;
-          }
-        })(performance.now());
-      }
-
-      const bloomObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) bloomNetwork();
-        });
-      }, { rootMargin: '0px 0px -55% 0px', threshold: 0 });
-      document.querySelectorAll('section').forEach(el => bloomObserver.observe(el));
-    });
-
     // ── Scroll Reveal ──
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
