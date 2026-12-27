@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-SVTQ61GYHP"></script>
   <script>
@@ -73,7 +73,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@300;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -106,6 +106,8 @@
       --accent:   #B85530;
       --muted:    #5C6B57;
       --border:   #D6CFC2;
+      --link:     #A34A28;
+      --field:    #7F8B79;
     }
 
     html { scroll-behavior: smooth; }
@@ -376,9 +378,11 @@
       height: 72px;
     }
 
-    .contact-phone-btn {
-      display: none;
-    }
+    /* Phone-only pieces: switched on in the mobile block */
+    .action-bar,
+    .contact-pair,
+    .review-more,
+    .m-sep { display: none; }
 
 
     /* ── GOOGLE REVIEWS ────────────────────────────────── */
@@ -1028,7 +1032,12 @@
       transition: border-color 0.3s ease;
     }
 
-    .contact-form input::placeholder { color: var(--muted); opacity: 0.8; }
+    .contact-form label {
+      font-family: 'Jost', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: -0.45rem;
+    }
 
     .contact-form input[type="text"]:focus {
       outline: none;
@@ -1176,6 +1185,7 @@
         transform: none;
         transition: none;
       }
+      .action-bar { transition: none !important; }
     }
 
     /* ── RESPONSIVE ────────────────────────────────────── */
@@ -1247,17 +1257,24 @@
     }
 
     @media (max-width: 640px) {
+      body { font-weight: 400; }
+      p, blockquote { text-wrap: pretty; }
+
       .wrap { padding: 0 1.5rem; }
 
-      section { padding: 3.75rem 0; }
+      section { padding: 3rem 0; }
 
-      .contact-section { padding: 4.5rem 0; }
+      .contact-section { padding: 3rem 0; }
 
-      :target { scroll-margin-top: 72px; }
+      :target { scroll-margin-top: 56px; }
 
       .site-bg { display: none; }
 
-      /* nav: compact, no blur jank on older phones */
+      /* These repeat the hero and the case study columns */
+      #what,
+      .case-stats { display: none; }
+
+      /* nav: one row, every page link visible. The CTA lives in .action-bar */
       nav {
         -webkit-backdrop-filter: none;
         backdrop-filter: none;
@@ -1265,24 +1282,74 @@
       }
 
       nav .wrap {
-        padding-top: 0.75rem;
-        padding-bottom: 0.75rem;
+        padding-top: 0;
+        padding-bottom: 0;
+        min-height: 56px;
       }
 
-      nav img { height: 34px; }
-
-      .nav-links a:not(.btn) { display: none; }
-
-      .nav-links .btn {
-        padding: 0.75rem 1.1rem;
-        font-size: 11px;
+      nav .wrap > a {
+        display: flex;
+        align-items: center;
+        min-height: 56px;
       }
 
-      .hero { padding: 2.5rem 0 3.5rem; }
+      nav img { height: 38px; }
 
-      .hero-right {
-        max-width: 280px;
-        margin: 0 auto;
+      .nav-links {
+        gap: 0;
+        margin-right: -0.6rem;
+      }
+
+      .nav-links a {
+        display: flex;
+        align-items: center;
+        min-height: 56px;
+        padding: 0 0.6rem;
+        font-size: 14px;
+        letter-spacing: 0.01em;
+        text-transform: none;
+        white-space: nowrap;
+        color: var(--primary);
+      }
+
+      .nav-links .btn { display: none; }
+
+      .btn {
+        font-size: 15px;
+        letter-spacing: 0.04em;
+        min-height: 52px;
+        padding: 0.95rem 1.5rem;
+      }
+
+      .text-link {
+        display: block;
+        padding: 0.65rem 0;
+        margin: 0;
+        font-size: 15px;
+        letter-spacing: 0.02em;
+        line-height: 1.6;
+        text-transform: none;
+        color: var(--link);
+      }
+
+      /* hero: no fade-in, so the first screen is readable at once */
+      .hero { padding: 2rem 0 2.5rem; }
+
+      .hero-grid { gap: 1.75rem; }
+
+      .hero-left .reveal,
+      .hero-right.reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .hero-left h1 { margin-bottom: 1.1rem; }
+
+      .hero-left p {
+        font-weight: 400;
+        line-height: 1.6;
+        margin-bottom: 1.6rem;
       }
 
       .hero-left .btn {
@@ -1290,35 +1357,179 @@
         text-align: center;
       }
 
-      .text-link {
+      .hero-left .text-link { text-align: center; }
+
+      /* founder card becomes a compact strip */
+      .hero-right {
+        max-width: none;
+        display: grid;
+        grid-template-columns: 92px 1fr;
+        gap: 1.1rem;
+        align-items: center;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 1rem 0;
+      }
+
+      .hero-photo {
+        height: auto;
+        aspect-ratio: 1;
+        object-position: center 18%;
+      }
+
+      .profile-card {
+        border: 0;
+        padding: 0;
+      }
+
+      .profile-card ul,
+      .profile-card .card-divider,
+      .profile-card .card-title-right br { display: none; }
+
+      .m-sep { display: inline; }
+
+      .profile-card .card-name {
+        font-size: 24px;
+        line-height: 1.2;
+      }
+
+      .profile-card .card-title {
         display: block;
-        text-align: center;
-        padding: 0.85rem 0;
-        margin: 0.5rem 0 0;
+        margin: 0.15rem 0 0;
       }
 
-
-      .reviews-grid {
-        grid-template-columns: 1fr;
-        gap: 1rem;
+      .profile-card .card-title-left {
+        font-size: 14px;
+        letter-spacing: 0.02em;
+        text-transform: none;
+        color: var(--link);
       }
+
+      .profile-card .card-title-right {
+        display: block;
+        font-size: 14px;
+        font-weight: 400;
+        letter-spacing: 0;
+        text-align: left;
+      }
+
+      .section-label {
+        font-size: 13px;
+        letter-spacing: 0.1em;
+        margin-bottom: 1rem;
+      }
+
+      .clients-section { padding: 2rem 0 0; }
 
       .clients-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 2rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.1rem 1.6rem;
+        border-top: 0;
+        padding-top: 0;
       }
 
       .client-logo {
-        height: 34px;
-        max-width: 130px;
-        opacity: 0.75;
+        height: 28px;
+        max-width: 96px;
+        opacity: 0.85;
       }
 
       .client-logo--tall { height: 44px; }
 
+      .clients-caption {
+        font-size: 15px;
+        font-weight: 400;
+        margin-top: 1.1rem;
+      }
+
+      /* reviews: swipe row, the next card peeks in as the cue */
+      .reviews-section { padding: 2.5rem 0 0; }
+
+      .reviews-grid {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        margin: 0 -1.5rem;
+        padding: 0 1.5rem 0.25rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-left: 1.5rem;
+        scrollbar-width: none;
+      }
+
+      .reviews-grid::-webkit-scrollbar { display: none; }
+
+      .review-card {
+        flex: 0 0 86%;
+        scroll-snap-align: start;
+        padding: 1.25rem;
+      }
+
+      .review-card blockquote {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 6;
+        overflow: hidden;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 1.55;
+      }
+
+      .review-card.open blockquote { display: block; }
+
+      .review-more:not([hidden]) {
+        display: block;
+        align-self: flex-start;
+        min-height: 44px;
+        background: none;
+        border: 0;
+        font-family: 'Jost', sans-serif;
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--link);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        cursor: pointer;
+      }
+
+      .review-card figcaption {
+        padding-top: 0.35rem;
+        font-size: 15px;
+      }
+
+      .review-card figcaption span {
+        font-size: 14px;
+        font-weight: 400;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+
+      .reviews-link { margin-top: 0.5rem; }
+
+      .reviews-link a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 15px;
+        letter-spacing: 0.02em;
+        text-transform: none;
+        color: var(--link);
+      }
+
       .section-headline {
-        font-size: 28px;
-        margin-bottom: 2rem;
+        font-size: 30px;
+        margin-bottom: 1.4rem;
+      }
+
+      .section-body,
+      .safety-row p,
+      .step p,
+      .case-study-col p {
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 1.6;
       }
 
       .system-intro { margin-bottom: 2.5rem; }
@@ -1329,19 +1540,20 @@
 
       .case-study-grid { gap: 1.5rem; }
 
+      .case-study-label,
+      .case-study-col h4 {
+        font-size: 13px;
+        letter-spacing: 0.08em;
+      }
+
       .case-quote { font-size: 24px; }
 
-      .case-stats {
-        grid-template-columns: 1fr;
-        margin-top: 2rem;
-        padding-top: 1.75rem;
-        gap: 1.5rem;
-      }
+      .steps { gap: 1.75rem; }
 
-      .case-stat-metric {
-        font-size: 26px;
-        margin-bottom: 0.35rem;
-      }
+      .step h3,
+      .safety-row h3 { font-size: 17px; }
+
+      .step h3 .step-num { font-size: 15px; }
 
       .safety-row {
         grid-template-columns: 1fr;
@@ -1377,40 +1589,129 @@
 
       .diff-us::before { content: 'Arbutus'; }
 
-      .contact-email {
-        font-size: 20px;
-        display: block;
-      }
+      .contact-form { margin-top: 1.5rem; }
 
-      .contact-meta a {
-        display: inline-block;
-        padding: 0.4rem 0;
-      }
-
-      .contact-phone-btn {
-        display: block;
-        text-align: center;
-        border: 1px solid var(--primary);
-        color: var(--primary);
-        font-family: 'Jost', sans-serif;
-        font-size: 13px;
-        font-weight: 500;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        padding: 0.85rem 2rem;
-        margin-top: 1.25rem;
-      }
-
-      .footer-contact {
-        text-align: left;
-        gap: 0.75rem;
-        font-size: 13px;
+      .contact-form input[type="text"] {
+        min-height: 52px;
+        font-weight: 400;
+        border-color: var(--field);
       }
 
       .contact-form .btn {
         align-self: stretch;
         text-align: center;
       }
+
+      .contact-form-note {
+        font-size: 15px;
+        font-weight: 400;
+      }
+
+      .contact-direct {
+        display: flex;
+        flex-direction: column;
+        margin-top: 1.75rem;
+        padding-top: 1.5rem;
+      }
+
+      .contact-direct-label {
+        font-size: 13px;
+        letter-spacing: 0.08em;
+      }
+
+      .contact-pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+        margin-top: 0.9rem;
+      }
+
+      .contact-pair a,
+      .action-bar a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        border: 1px solid var(--primary);
+        font-size: 16px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      .contact-direct .contact-email {
+        align-self: flex-start;
+        margin: 1rem 0 0;
+        padding: 0.6rem 0;
+        border: 0;
+        font-size: 22px;
+      }
+
+      .contact-meta {
+        font-size: 15px;
+        font-weight: 400;
+        line-height: 1.6;
+      }
+
+      .contact-meta a {
+        display: inline-block;
+        line-height: 44px;
+      }
+
+      .footer-tagline {
+        font-size: 15px;
+        font-weight: 400;
+      }
+
+      .footer-contact {
+        text-align: left;
+        gap: 0;
+        font-size: 15px;
+        font-weight: 400;
+      }
+
+      .footer-contact a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+      }
+
+      .footer-contact span { padding: 0.35rem 0; }
+
+      /* call / text / request bar; the script at the end of the page toggles .on */
+      .action-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr 2.6fr;
+        gap: 0.5rem;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 20;
+        padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom));
+        background: var(--bg);
+        border-top: 1px solid var(--border);
+        visibility: hidden;
+        transform: translateY(110%);
+        transition: transform 0.25s ease, visibility 0.25s;
+      }
+
+      .action-bar.on {
+        visibility: visible;
+        transform: none;
+      }
+
+      .action-bar .primary {
+        background: var(--primary);
+        color: var(--bg);
+      }
+    }
+
+    /* narrowest phones, or display zoom */
+    @media (max-width: 359px) {
+      nav img { height: 32px; }
+      .nav-links { margin-right: -0.4rem; }
+      .nav-links a { padding: 0 0.4rem; font-size: 13px; }
+      .action-bar a { font-size: 15px; }
     }
   </style>
 </head>
@@ -1424,7 +1725,7 @@
   <!-- NAV -->
   <nav>
     <div class="wrap">
-      <a href="#top" aria-label="Back to top"><img src="assets/logo.png" alt="Arbutus Labs, AI assistant setup in Vancouver, BC" /></a>
+      <a href="#top" aria-label="Back to top"><img src="assets/logo-nav.png" alt="Arbutus Labs, AI assistant setup in Vancouver, BC" width="96" height="48" /></a>
       <div class="nav-links">
         <a href="#process">How It Works</a>
         <a href="#case">Example</a>
@@ -1449,12 +1750,12 @@
         </div>
 
         <div class="hero-right reveal reveal-d2">
-          <img src="assets/photo.jpg" alt="Tyson Chernen, founder of Arbutus Labs, AI consultant in Vancouver" class="hero-photo" width="300" height="400" loading="lazy" />
+          <img src="assets/photo.jpg" alt="Tyson Chernen, founder of Arbutus Labs, AI consultant in Vancouver" class="hero-photo" width="300" height="400" />
           <div class="profile-card">
             <div class="card-name">Tyson Chernen</div>
             <div class="card-title">
               <span class="card-title-left">Founder</span>
-              <span class="card-title-right">CS &amp; Mathematics<br />Queen's University</span>
+              <span class="card-title-right">CS &amp; Mathematics<span class="m-sep">, </span><br />Queen's University</span>
             </div>
             <hr class="card-divider" />
             <ul>
@@ -1485,18 +1786,21 @@
         <div class="reviews-grid reveal reveal-d1">
           <figure class="review-card">
             <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>Tyson helped us with automating our invoice and quoting system and it has already reduced administrative efforts by more than we could have ever expected! He is a great communicator who was able to meet both in person and virtually. Would highly recommend his services!</blockquote>
+            <button type="button" class="review-more" aria-expanded="false">Read full review</button>
+            <figcaption>Duncan Woods <span>Google review</span></figcaption>
+          </figure>
+          <figure class="review-card">
+            <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
             <blockquote>Tyson is the real deal. I run Blossom Landscaping, and I'm not a tech guy. I just wanted AI to save me time without a headache. Tyson got it right away. He learned how we actually run things and set us up with tools that fit our business instead of some cookie-cutter package. He's fast, knows his stuff inside and out, and explains it so it makes sense. You can tell he's ahead of the curve on this AI stuff. If you own a small business and you're wondering whether AI is worth it, stop wondering and call Tyson. 10/10.</blockquote>
+            <button type="button" class="review-more" aria-expanded="false">Read full review</button>
             <figcaption>Blossom Landscaping <span>Google review</span></figcaption>
           </figure>
           <figure class="review-card">
             <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
             <blockquote>Tyson at Arbutus Labs set up ChatGPT so it can see my school website. Now I just ask it what's due this week, how my grades look or what was covered in class, and it tells me. He also helped me design a video builder that turns my notes into videos. We met in person in Vancouver and he explained everything in plain terms. It saves me hours every week. If you're in the Lower Mainland and want AI set up to actually help with your day, I'd recommend him.</blockquote>
+            <button type="button" class="review-more" aria-expanded="false">Read full review</button>
             <figcaption>Luka Garcia <span>Google review</span></figcaption>
-          </figure>
-          <figure class="review-card">
-            <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <blockquote>Tyson helped us with automating our invoice and quoting system and it has already reduced administrative efforts by more than we could have ever expected! He is a great communicator who was able to meet both in person and virtually. Would highly recommend his services!</blockquote>
-            <figcaption>Duncan Woods <span>Google review</span></figcaption>
           </figure>
         </div>
         <p class="reviews-link reveal reveal-d1"><a href="https://www.google.com/maps?cid=11554270912046798519" target="_blank" rel="noopener">Read the reviews on Google</a></p>
@@ -1618,7 +1922,7 @@
           </div>
           <div class="safety-row">
             <h3>You keep using what I built</h3>
-            <p>Your accounts and your data stay yours. After full payment, you can keep using the setup if I stop working together.</p>
+            <p>Your accounts and your data stay yours. After full payment, you can keep using the setup if we stop working together.</p>
           </div>
         </div>
       </div>
@@ -1637,8 +1941,10 @@
       <p class="section-body reveal reveal-d1">A short call from anywhere in Canada, or a coffee in the Lower Mainland, about where your time goes. If AI isn't a fit, I'll say so.</p>
       <div class="reveal reveal-d2">
         <form class="contact-form" id="contact-form" data-endpoint="https://script.google.com/macros/s/AKfycbyiezT-Ne0epvk2WkxsApBeJNvUi5ihBRMElowSNRrBGVNM1crvsPYXJJKpA6u-YSwq/exec">
-          <input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required />
-          <input type="text" name="contact" placeholder="Email or phone number" aria-label="Email or phone number" required />
+          <label for="cf-name">Your name</label>
+          <input type="text" id="cf-name" name="name" autocomplete="name" autocapitalize="words" enterkeyhint="next" required />
+          <label for="cf-contact">Email or phone number</label>
+          <input type="text" id="cf-contact" name="contact" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" required />
           <input type="hidden" name="page" value="home" />
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
           <button type="submit" class="btn">Request a quick call</button>
@@ -1647,8 +1953,11 @@
 
         <div class="contact-direct">
           <p class="contact-direct-label">Or reach me directly</p>
+          <div class="contact-pair">
+            <a href="tel:+12369791818">Call</a>
+            <a href="sms:+12369791818">Text</a>
+          </div>
           <a href="mailto:tyson@arbutuslabs.ca" class="contact-email">tyson@arbutuslabs.ca</a>
-          <a href="tel:+12369791818" class="contact-phone-btn">Call or text (236) 979-1818</a>
           <p class="contact-meta">
             <a href="tel:+12369791818">(236) 979-1818</a> &middot; call or text<br />
             Vancouver, BC &middot; in person in the Lower Mainland, remote across Canada
@@ -1657,6 +1966,13 @@
       </div>
     </div>
   </section>
+
+  <!-- PHONE ACTION BAR -->
+  <div class="action-bar" id="action-bar">
+    <a href="tel:+12369791818">Call</a>
+    <a href="sms:+12369791818">Text</a>
+    <a href="#contact" class="primary">Request a quick call</a>
+  </div>
 
   <!-- FOOTER -->
   <footer>
@@ -1678,12 +1994,19 @@
 
   </div><!-- end #page -->
 
-  <script src="https://cdn.jsdelivr.net/npm/@tsparticles/slim@3/tsparticles.slim.bundle.min.js" defer></script>
   <script>
     // ── Particle network in Under The Hood (desktop, motion-ok only) ──
     window.addEventListener('DOMContentLoaded', async () => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       if (window.matchMedia('(max-width: 640px)').matches) return;
+
+      // Fetched here, not in a script tag, so phones never download it
+      await new Promise((done) => {
+        const lib = document.createElement('script');
+        lib.src = 'https://cdn.jsdelivr.net/npm/@tsparticles/slim@3/tsparticles.slim.bundle.min.js';
+        lib.onload = lib.onerror = done;
+        document.head.appendChild(lib);
+      });
       if (!window.tsParticles || !window.loadSlim) return;
 
       await loadSlim(tsParticles);
@@ -1846,10 +2169,10 @@
   <script>
     // Contact click tracking (GA4): phone and email links
     document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+      var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="sms:"], a[href^="mailto:"]');
       if (!a || typeof gtag !== 'function') return;
-      var isPhone = a.getAttribute('href').indexOf('tel:') === 0;
-      gtag('event', isPhone ? 'contact_phone_click' : 'contact_email_click', {
+      var kind = a.getAttribute('href').split(':')[0];
+      gtag('event', { tel: 'contact_phone_click', sms: 'contact_text_click', mailto: 'contact_email_click' }[kind], {
         link_url: a.getAttribute('href'),
         transport_type: 'beacon'
       });
@@ -1880,6 +2203,43 @@
             status.textContent = 'Something went wrong \u2014 email tyson@arbutuslabs.ca or call (236) 979-1818.';
           });
       });
+    })();
+  </script>
+  <script>
+    // Reviews on phones: long ones are clamped, this opens them
+    (function () {
+      var cards = [].slice.call(document.querySelectorAll('.review-card'));
+      function fit() {
+        cards.forEach(function (c) {
+          if (c.classList.contains('open')) return;
+          var q = c.querySelector('blockquote');
+          c.querySelector('.review-more').hidden = q.scrollHeight <= q.clientHeight + 2;
+        });
+      }
+      cards.forEach(function (c) {
+        var b = c.querySelector('.review-more');
+        b.addEventListener('click', function () {
+          var open = c.classList.toggle('open');
+          b.setAttribute('aria-expanded', open);
+          b.textContent = open ? 'Show less' : 'Read full review';
+        });
+      });
+      fit();
+      window.addEventListener('resize', fit);
+      window.addEventListener('load', fit);
+    })();
+  </script>
+  <script>
+    // Phone action bar: hidden while the page's own call button, the contact section or the footer is on screen
+    (function () {
+      var bar = document.getElementById('action-bar');
+      if (!bar || !('IntersectionObserver' in window)) return;
+      var onScreen = new Set();
+      var seen = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { onScreen[e.isIntersecting ? 'add' : 'delete'](e.target); });
+        bar.classList.toggle('on', onScreen.size === 0);
+      });
+      document.querySelectorAll('.hero-left .btn, .page-hero .btn, #contact, footer').forEach(function (el) { seen.observe(el); });
     })();
   </script>
 </body>
