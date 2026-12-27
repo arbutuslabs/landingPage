@@ -1325,22 +1325,21 @@
 
       .clients-section { padding: 2rem 0 0; }
 
+      /* all five on one line at any phone width; columns follow each logo's shape */
       .clients-grid {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 1.1rem 1.6rem;
+        grid-template-columns: 1.15fr 1.5fr 1.2fr 0.85fr 0.85fr;
+        gap: 0.75rem;
         border-top: 0;
         padding-top: 0;
       }
 
-      .client-logo {
-        height: 28px;
+      .client-logo,
+      .client-logo--tall {
+        width: 100%;
+        height: auto;
         max-width: 96px;
         opacity: 0.85;
       }
-
-      .client-logo--tall { height: 44px; }
 
       .clients-caption {
         font-size: 15px;
@@ -1683,7 +1682,7 @@
             <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
             <blockquote>Tyson helped us with automating our invoice and quoting system and it has already reduced administrative efforts by more than we could have ever expected! He is a great communicator who was able to meet both in person and virtually. Would highly recommend his services!</blockquote>
             <button type="button" class="review-more" aria-expanded="false">Read full review</button>
-            <figcaption>Duncan Woods <span>Google review</span></figcaption>
+            <figcaption>Pauly's Painters <span>Google review</span></figcaption>
           </figure>
           <figure class="review-card">
             <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
