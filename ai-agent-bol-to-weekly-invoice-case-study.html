@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SVTQ61GYHP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SVTQ61GYHP');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Paper BOLs to Weekly Trucking Invoices | Arbutus Labs</title>
+  <meta name="description" content="How I set up an AI invoicing agent for a Lower Mainland hauler. It turns paper BOLs into weekly invoices, and the owner approves every one before sending." />
+  <link rel="canonical" href="https://arbutuslabs.ca/ai-agent-bol-to-weekly-invoice-case-study" />
+  <link rel="icon" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #fefefe;
+      --tint:     #F7F5F0;
+      --primary:  #2D3B28;
+      --accent:   #B85530;
+      --muted:    #5C6B57;
+      --border:   #D6CFC2;
+      --link:     #A34A28;
+      --field:    #7F8B79;
+    }
+
+    html { scroll-behavior: smooth; }
+    :target { scroll-margin-top: 110px; }
+    ::selection { background: var(--accent); color: var(--bg); }
+
+    body {
+      background: var(--bg);
+      color: var(--primary);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 3rem; }
+    .narrow { max-width: 760px; }
+
+    /* DRAFT BANNER (delete the element in the HTML when approved) */
+    .draft-banner {
+      background: var(--accent);
+      color: var(--bg);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      padding: 0.55rem 1rem;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(254, 254, 254, 0.92);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 1.5rem; padding-bottom: 1.5rem;
+    }
+    nav img { height: 48px; width: auto; display: block; }
+    .nav-links { display: flex; align-items: center; gap: 2.5rem; }
+    .nav-links a {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--muted); transition: color 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-links .btn { padding: 0.6rem 1.4rem; color: var(--bg); }
+    .nav-links .btn:hover { transform: none; box-shadow: none; color: var(--bg); }
+
+    /* In the header on wide screens only */
+    .nav-links .nav-phone { display: none; }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-block; background: var(--primary); color: var(--bg);
+      font-family: 'Jost', sans-serif;
+      font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.85rem 2rem; border: none; cursor: pointer;
+      transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .btn:hover { background: #55544E; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(60,60,55,0.18); }
+    .text-link {
+      font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--accent); text-decoration: underline; text-underline-offset: 4px;
+      margin-left: 2rem; transition: color 0.3s ease;
+    }
+    .text-link:hover { color: var(--primary); }
+
+    /* TYPE */
+    .section-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 1.5rem;
+    }
+    .section-label::before {
+      content: ''; display: inline-block; width: 24px; height: 1px; background: var(--accent);
+      margin-right: 0.75rem; vertical-align: middle;
+    }
+    .section-headline {
+      font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 38px; line-height: 1.25;
+      letter-spacing: 0.01em; color: var(--primary); max-width: 17em; margin-bottom: 1.75rem;
+    }
+    .section-body { font-size: 17px; line-height: 1.75; color: var(--muted); max-width: 34em; }
+    .section-body + .section-body { margin-top: 1.1rem; }
+
+    section { padding: 5rem 0; }
+    section.tinted { background: var(--tint); }
+
+    /* PAGE HERO */
+    .page-hero { padding: 6rem 0 4rem; }
+    .page-hero h1 {
+      font-family: 'Cormorant Garamond', serif; font-weight: 500;
+      font-size: clamp(34px, 4.5vw + 18px, 56px); line-height: 1.1; letter-spacing: 0.01em;
+      color: var(--primary); max-width: 16em; margin-bottom: 1.75rem;
+    }
+    .page-hero h1 em { font-style: italic; color: var(--accent); }
+    .page-hero p.lede { font-size: 18px; line-height: 1.75; color: var(--muted); max-width: 34em; margin-bottom: 2.5rem; }
+
+    /* STEPS */
+    .steps { list-style: none; counter-reset: step; margin-top: 2.5rem; border-top: 1px solid var(--border); }
+    .steps li {
+      counter-increment: step; display: grid; grid-template-columns: 3.5rem 1fr; gap: 1rem;
+      padding: 1.75rem 0; border-bottom: 1px solid var(--border);
+    }
+    .steps li::before {
+      content: counter(step, decimal-leading-zero);
+      font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 500; color: var(--accent); line-height: 1;
+    }
+    .steps h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 500; margin-bottom: 0.4rem; color: var(--primary); }
+    .steps p { font-size: 16px; line-height: 1.7; color: var(--muted); max-width: 40em; }
+
+    /* PRICING */
+    .price-table { width: 100%; border-collapse: collapse; margin-top: 2.5rem; background: var(--bg); }
+    .price-table th {
+      text-align: left; font-size: 11px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--muted); padding: 0.9rem 1rem; border-bottom: 1px solid var(--primary);
+    }
+    .price-table td { padding: 1.25rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; font-size: 16px; line-height: 1.6; color: var(--muted); }
+    .price-table td:first-child { color: var(--primary); font-weight: 500; width: 30%; }
+    .price-table td.price { white-space: nowrap; color: var(--primary); font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 500; text-align: right; }
+    .price-table th.price { text-align: right; white-space: nowrap; }
+    .price-table .opt { display: inline-block; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); padding: 0.1rem 0.45rem; margin-left: 0.5rem; vertical-align: middle; }
+    .price-note { margin-top: 1.25rem; font-size: 14px; line-height: 1.7; color: var(--muted); max-width: 44em; }
+
+    /* CARDS */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+    .card { background: var(--bg); border: 1px solid var(--border); padding: 1.75rem; }
+    .card h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 500; margin-bottom: 0.5rem; color: var(--primary); }
+    .card p { font-size: 15.5px; line-height: 1.7; color: var(--muted); }
+
+    /* FAQ */
+    .faq { margin-top: 2.5rem; border-top: 1px solid var(--border); max-width: 760px; }
+    .faq details { border-bottom: 1px solid var(--border); padding: 1.25rem 0; }
+    .faq summary { cursor: pointer; font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 500; color: var(--primary); list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: '+'; color: var(--accent); font-size: 24px; line-height: 1; }
+    .faq details[open] summary::after { content: '\2212'; }
+    .faq details p { margin-top: 0.9rem; font-size: 16px; line-height: 1.75; color: var(--muted); }
+
+    /* CONTACT */
+    .contact-section { padding: 6rem 0; }
+    .contact-email {
+      display: inline-block; font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 500;
+      color: var(--primary); margin: 2rem 0 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem;
+      transition: color 0.3s ease, border-color 0.3s ease;
+    }
+    .contact-email:hover { color: var(--accent); border-color: var(--accent); }
+    .contact-meta { font-size: 13px; line-height: 1.9; color: var(--muted); }
+    .contact-meta a:hover { color: var(--primary); }
+
+
+    /* CONTACT FORM */
+    .contact-form {
+      max-width: 480px;
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .contact-form input[type="text"] {
+      width: 100%;
+      box-sizing: border-box;
+      background: var(--bg);
+      color: var(--primary);
+      font-family: 'Jost', sans-serif;
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.5;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 0;
+    }
+    .contact-form label { font-size: 15px; font-weight: 500; margin-bottom: -0.45rem; }
+    .contact-form input[type="text"]:focus { outline: none; border-color: var(--primary); }
+    .contact-form .btn { align-self: flex-start; cursor: pointer; }
+    .contact-form .btn:disabled { opacity: 0.6; cursor: default; }
+    .contact-form-note {
+      font-family: 'Jost', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--muted);
+      margin: 0.15rem 0 0;
+    }
+    .contact-direct {
+      margin-top: 2.25rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border);
+      max-width: 480px;
+    }
+    .contact-direct-label {
+      font-family: 'Jost', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .contact-direct .contact-email { margin-top: 0.9rem; }
+    /* Phone-only pieces: switched on in the mobile block */
+    .action-bar, .contact-pair { display: none; }
+
+    /* FOOTER */
+    footer { border-top: 1px solid var(--border); background: var(--tint); padding: 3.5rem 0; }
+    footer .wrap { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem; }
+    footer .wordmark { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 500; letter-spacing: 0.1em; color: var(--primary); }
+    .footer-tagline { font-size: 12px; color: var(--muted); margin-top: 0.4rem; max-width: 320px; }
+    .footer-contact { display: flex; flex-direction: column; gap: 0.35rem; text-align: right; font-size: 12px; color: var(--muted); }
+    .footer-contact a:hover { color: var(--primary); }
+
+    /* MOBILE */
+    @media (max-width: 760px) {
+      body { font-weight: 400; }
+      p { text-wrap: pretty; }
+      .section-headline { text-wrap: balance; }
+      :target { scroll-margin-top: 56px; }
+      .wrap { padding: 0 1.5rem; }
+
+      /* nav: one row, every page link visible. The CTA lives in .action-bar */
+      nav { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(254, 254, 254, 0.97); }
+      nav .wrap { padding-top: 0; padding-bottom: 0; min-height: 56px; }
+      nav .wrap > a { display: flex; align-items: center; min-height: 56px; }
+      nav img { height: 38px; }
+      .nav-links { gap: 0; margin-right: -0.6rem; }
+      .nav-links a {
+        display: flex; align-items: center; min-height: 56px; padding: 0 0.6rem;
+        font-size: 14px; letter-spacing: 0.01em; text-transform: none; white-space: nowrap; color: var(--primary);
+      }
+      .nav-links .btn { display: none; }
+
+      .btn { font-size: 15px; letter-spacing: 0.04em; min-height: 52px; padding: 0.95rem 1.5rem; }
+      .text-link {
+        display: block; margin: 0; padding: 0.65rem 0; font-size: 15px; letter-spacing: 0.02em; line-height: 1.6;
+        text-transform: none; color: var(--link);
+      }
+
+      section, .contact-section { padding: 3rem 0; }
+      .page-hero { padding: 2rem 0 2.5rem; }
+      .page-hero h1 { margin-bottom: 1.1rem; }
+      .page-hero p.lede { font-size: 17px; line-height: 1.6; margin-bottom: 1.6rem; }
+      .page-hero .btn { display: block; text-align: center; }
+      .page-hero .text-link { text-align: center; }
+      .section-label { font-size: 13px; letter-spacing: 0.1em; margin-bottom: 1rem; }
+      .section-headline { font-size: 30px; margin-bottom: 1.4rem; }
+      .section-body { font-size: 16px; line-height: 1.6; }
+
+      .steps { margin-top: 1.75rem; }
+      .steps li { grid-template-columns: 2.5rem 1fr; gap: 0.75rem; padding: 1.25rem 0; }
+      .steps p { line-height: 1.6; }
+      .cards { grid-template-columns: 1fr; gap: 0.75rem; margin-top: 1.75rem; }
+      .card { padding: 1.25rem; }
+      .card p { font-size: 16px; line-height: 1.6; }
+
+      .price-table { margin-top: 1.75rem; }
+      .price-table thead { display: none; }
+      .price-table, .price-table tbody, .price-table tr, .price-table td { display: block; width: 100%; }
+      .price-table tr { border-bottom: 1px solid var(--border); padding: 1rem 0; }
+      .price-table td { border: 0; padding: 0.15rem 0.25rem; }
+      .price-table td:first-child { width: 100%; }
+      .price-table td.price { text-align: left; font-size: 22px; margin-top: 0.4rem; }
+      .price-note { font-size: 15px; line-height: 1.6; }
+
+      .faq { margin-top: 1.75rem; }
+      .faq details { padding: 0; }
+      .faq summary { padding: 1rem 0; }
+      .faq details p { margin-top: 0; padding-bottom: 1.25rem; line-height: 1.6; }
+
+      .contact-form { margin-top: 1.5rem; }
+      .contact-form input[type="text"] { min-height: 52px; font-weight: 400; border-color: var(--field); }
+      .contact-form .btn { align-self: stretch; text-align: center; }
+
+      .contact-form-note {
+        font-size: 15px;
+        font-weight: 400;
+      }
+
+      .contact-direct {
+        display: flex;
+        flex-direction: column;
+        margin-top: 1.75rem;
+        padding-top: 1.5rem;
+      }
+
+      .contact-direct-label {
+        font-size: 13px;
+        letter-spacing: 0.08em;
+      }
+
+      .contact-pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+        margin-top: 0.9rem;
+      }
+
+      .contact-pair a,
+      .action-bar a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        border: 1px solid var(--primary);
+        font-size: 16px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      .contact-direct .contact-email {
+        align-self: flex-start;
+        margin: 1rem 0 0;
+        padding: 0.6rem 0;
+        border: 0;
+        font-size: 22px;
+      }
+
+      .contact-meta {
+        font-size: 15px;
+        font-weight: 400;
+        line-height: 1.6;
+      }
+
+      .contact-meta a {
+        display: inline-block;
+        line-height: 44px;
+      }
+
+      .footer-tagline {
+        font-size: 15px;
+        font-weight: 400;
+      }
+
+      .footer-contact {
+        text-align: left;
+        gap: 0;
+        font-size: 15px;
+        font-weight: 400;
+      }
+
+      .footer-contact a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+      }
+
+      .footer-contact span { padding: 0.35rem 0; }
+
+      /* call / text / request bar; the script at the end of the page toggles .on */
+      .action-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr 2.6fr;
+        gap: 0.5rem;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 20;
+        padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom));
+        background: var(--bg);
+        border-top: 1px solid var(--border);
+        visibility: hidden;
+        transform: translateY(110%);
+        transition: transform 0.25s ease, visibility 0.25s;
+      }
+
+      .action-bar.on {
+        visibility: visible;
+        transform: none;
+      }
+
+      .action-bar .primary {
+        background: var(--primary);
+        color: var(--bg);
+      }
+
+      footer .wrap { flex-direction: column; }
+    }
+
+    /* narrowest phones, or display zoom */
+    @media (max-width: 359px) {
+      nav img { height: 32px; }
+      .nav-links { margin-right: -0.4rem; }
+      .nav-links a { padding: 0 0.4rem; font-size: 13px; }
+      .action-bar a { font-size: 15px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { .action-bar { transition: none !important; } }
+
+    /* CASE STUDY */
+    .summary {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 3rem;
+      border-top: 1px solid var(--primary); border-bottom: 1px solid var(--border);
+    }
+    .summary div { padding: 1.25rem 1.25rem 1.25rem 0; }
+    .summary .k { font-size: 11px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+    .summary .v { font-size: 16px; line-height: 1.5; color: var(--primary); font-weight: 500; }
+    .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+    .flow div { border-top: 2px solid var(--accent); padding-top: 1rem; }
+    .flow .n { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--accent); line-height: 1; margin-bottom: 0.5rem; }
+    .flow h3 { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 500; margin-bottom: 0.35rem; }
+    .flow p { font-size: 15px; line-height: 1.65; color: var(--muted); }
+    .pull { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 30px; line-height: 1.35; color: var(--primary); max-width: 24em; border-left: 3px solid var(--accent); padding-left: 1.5rem; margin-top: 2.5rem; }
+    .tools { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .tools span { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary); border: 1px solid var(--border); background: var(--bg); padding: 0.45rem 0.8rem; }
+    @media (max-width: 760px) {
+      .summary { grid-template-columns: 1fr 1fr; margin-top: 0; }
+      .summary div { padding: 1rem 1rem 1rem 0; }
+      .summary .k { font-size: 13px; letter-spacing: 0.08em; }
+      .flow { grid-template-columns: 1fr; margin-top: 1.75rem; }
+      .flow p { font-size: 16px; line-height: 1.6; }
+      .tools span { font-size: 14px; letter-spacing: 0.02em; text-transform: none; }
+      .pull { font-size: 24px; }
+    }
+
+    /* TABLET AND UP */
+    @media (min-width: 761px) {
+      body { font-weight: 400; }
+      p, blockquote { text-wrap: pretty; }
+      .section-label { font-size: 13px; letter-spacing: 0.1em; margin-bottom: 1.1rem; }
+      .section-headline { font-size: 42px; line-height: 1.18; margin-bottom: 1.5rem; text-wrap: balance; }
+      .section-body { font-size: 18px; font-weight: 400; line-height: 1.6; }
+      .btn { font-size: 15px; letter-spacing: 0.04em; padding: 1rem 2rem; }
+      .text-link { font-size: 16px; letter-spacing: 0.01em; text-transform: none; color: var(--link); }
+
+      nav .wrap { padding-top: 0.9rem; padding-bottom: 0.9rem; }
+      .nav-links { gap: 2rem; }
+      .nav-links a {
+        padding: 0.7rem 0;
+        font-size: 15px;
+        letter-spacing: 0.01em;
+        text-transform: none;
+        white-space: nowrap;
+        color: var(--primary);
+      }
+      .nav-links a:not(.btn):hover { color: var(--link); }
+      .nav-links .btn { padding: 0.75rem 1.4rem; color: var(--bg); }
+      :target { scroll-margin-top: 80px; }
+
+      .contact-form label { font-size: 16px; }
+      .contact-form input[type="text"] { min-height: 54px; font-size: 17px; font-weight: 400; border-color: var(--field); }
+      .contact-form-note { font-size: 16px; font-weight: 400; }
+      .contact-direct-label { font-size: 13px; letter-spacing: 0.1em; }
+      .contact-direct .contact-email { margin: 0.9rem 0 0.75rem; padding: 0; border: 0; font-size: 28px; }
+      .contact-meta { font-size: 16px; font-weight: 400; line-height: 1.7; }
+      .contact-meta a { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 500; color: var(--primary); }
+      .contact-meta a:hover { color: var(--accent); }
+
+      footer { padding: 2.5rem 0; }
+      .footer-tagline, .footer-contact { font-size: 15px; font-weight: 400; }
+
+      .page-hero p.lede { font-size: 19px; font-weight: 400; line-height: 1.6; color: var(--primary); margin-bottom: 2.1rem; }
+      .steps p, .card p, .faq details p { font-size: 17px; line-height: 1.6; }
+      .steps h3, .card h3 { font-size: 26px; line-height: 1.2; }
+      .faq summary { font-size: 24px; }
+      .price-table th { font-size: 13px; letter-spacing: 0.1em; }
+      .price-table td { font-size: 17px; }
+      .price-table td.price { font-size: 25px; }
+      .price-note { font-size: 16px; line-height: 1.6; }
+      .summary { margin-top: 2.25rem; }
+      .summary .k { font-size: 13px; letter-spacing: 0.08em; }
+      .summary .v { font-size: 17px; }
+      .flow h3 { font-size: 24px; line-height: 1.2; }
+      .flow p { font-size: 17px; line-height: 1.6; }
+      .tools span { font-size: 15px; letter-spacing: 0.01em; text-transform: none; }
+    }
+
+    /* DESKTOP */
+    @media (min-width: 901px) {
+      .nav-links .nav-phone { display: block; }
+      .nav-links .nav-phone { padding-left: 2rem; border-left: 1px solid var(--border); }
+
+      section { padding: 5rem 0; }
+      .contact-section { padding: 5rem 0 6rem; }
+
+      /* contact: form on the left, direct details in a panel on the right */
+      #contact .wrap > div:last-child {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 4rem;
+        align-items: start;
+        margin-top: 2.25rem;
+      }
+      .contact-form { max-width: none; margin: 0; }
+      .contact-direct { max-width: none; margin: 0; padding: 2rem; border: 1px solid var(--border); background: var(--tint); }
+
+      .page-hero { padding: 4.5rem 0 3.5rem; }
+    }
+    /* Five-step invoicing workflow */
+    @media (min-width: 761px) {
+      .flow-five { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (min-width: 1200px) {
+      .flow-five { grid-template-columns: repeat(5, 1fr); gap: 1.25rem; }
+      .flow-five h3 { font-size: 22px; }
+      .flow-five p { font-size: 16px; }
+    }
+  </style>
+  <!-- Open Graph -->
+  <meta property="og:title" content="Paper BOLs to Weekly Trucking Invoices | Arbutus Labs" />
+  <meta property="og:description" content="How I set up an AI invoicing agent for a Lower Mainland hauler. It turns paper BOLs into weekly invoices, and the owner approves every one before sending." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://arbutuslabs.ca/ai-agent-bol-to-weekly-invoice-case-study" />
+  <meta property="og:image" content="https://arbutuslabs.ca/logo-white.png" />
+  <meta property="og:image:width" content="1774" />
+  <meta property="og:image:height" content="887" />
+  <meta property="og:site_name" content="Arbutus Labs" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Paper BOLs to Weekly Trucking Invoices | Arbutus Labs" />
+  <meta name="twitter:description" content="How I set up an AI invoicing agent for a Lower Mainland hauler. It turns paper BOLs into weekly invoices, and the owner approves every one before sending." />
+  <meta name="twitter:image" content="https://arbutuslabs.ca/logo-white.png" />
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://arbutuslabs.ca/ai-agent-bol-to-weekly-invoice-case-study#article",
+        "headline": "An AI agent that turns paper BOLs into a weekly trucking invoice.",
+        "description": "How I set up an AI invoicing agent for a Lower Mainland hauler. It turns paper BOLs into weekly invoices, and the owner approves every one before sending.",
+        "mainEntityOfPage": "https://arbutuslabs.ca/ai-agent-bol-to-weekly-invoice-case-study",
+        "inLanguage": "en-CA",
+        "author": {
+          "@type": "Person",
+          "name": "Tyson Chernen",
+          "url": "https://arbutuslabs.ca/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Arbutus Labs",
+          "url": "https://arbutuslabs.ca/"
+        },
+        "about": [
+          "Trucking invoicing",
+          "Bill of lading",
+          "AI agent"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://arbutuslabs.ca/ai-agent-bol-to-weekly-invoice-case-study#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can AI create a trucking invoice from a bill of lading (BOL)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. This AI agent reads the ticket numbers, weights and job details on each BOL and prepares a draft invoice for the owner to check."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I upload scanned PDFs or photos of my BOLs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Either. This owner can upload BOLs and accessory sheets as PDFs or photos."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the assistant send invoices automatically?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It emails an invoice only after the owner approves that PDF and chooses the recipients."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if paperwork is missing or unclear?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The assistant asks the owner. Before pricing, it also asks about any work that isn't on the paperwork."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need trucking management software (TMS) for this?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. This setup uses chat, Gmail, Google Sheets and Google Drive."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does an invoicing setup cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A single use case such as invoicing starts from about $1,200 after a discovery deposit. See pricing and process."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <nav>
+    <div class="wrap">
+      <a href="index.html" aria-label="Arbutus Labs home"><img src="assets/logo-nav.png" alt="Arbutus Labs, AI consulting and automation in Vancouver, BC" width="96" height="48" /></a>
+      <div class="nav-links">
+        <a href="index.html#process">How It Works</a>
+        <a href="ai-assistant-hauling-case-study.html">Example</a>
+        <a href="pricing-and-process.html">Pricing</a>
+        <a href="tel:+12369791818" class="nav-phone">(236) 979-1818</a>
+        <a href="#contact" class="btn">Get free advice</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="section-label">Case Study</p>
+      <h1>An AI agent that turns paper BOLs <em>into a weekly trucking invoice.</em></h1>
+      <p class="lede">An AI invoicing agent can turn paper bills of lading (BOLs) into weekly trucking invoices. I set one up for a Lower Mainland hauler: the owner uploads scans or photos, the agent drafts invoices using his pricing, and he approves each one before it is sent.</p>
+      <div class="summary">
+        <div><p class="k">Industry</p><p class="v">Hauling and logistics</p></div>
+        <div><p class="k">Location</p><p class="v">Lower Mainland, BC</p></div>
+        <div><p class="k">Main job</p><p class="v">Weekly invoicing from paper BOLs</p></div>
+        <div><p class="k">Approach</p><p class="v">AI assistant with Gmail, Google Sheets and Google Drive</p></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="tinted" id="problem">
+    <div class="wrap">
+      <p class="section-label">The Problem</p>
+      <h2 class="section-headline">A week of paper tickets to turn into invoices.</h2>
+      <p class="section-body">This hauler usually bills one invoice per truck, per week. Each invoice starts with reading BOLs and accessory sheets, grouping stops, adding extra pickups or unloading time, and pricing each stop.</p>
+      <p class="section-body">Still copying every ticket number and weight from paper onto your invoices by hand?</p>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap">
+      <p class="section-label">What I Set Up</p>
+      <h2 class="section-headline">An AI assistant that follows the owner's billing rules.</h2>
+      <p class="section-body">The owner chats with the assistant, which runs on his own account. It uses his Gmail and Google Drive, plus a Google Sheet of billed loads and past prices. A script builds the invoice PDF to match his existing invoices.</p>
+    </div>
+  </section>
+
+  <section class="tinted" id="how">
+    <div class="wrap">
+      <p class="section-label">How It Works</p>
+      <h2 class="section-headline">From BOL upload to sent invoice.</h2>
+      <div class="flow flow-five">
+        <div><p class="n">01</p><h3>Owner uploads the paperwork</h3><p>He uploads that week's BOLs and accessory sheets as PDFs or photos.</p></div>
+        <div><p class="n">02</p><h3>Assistant groups loads and asks questions</h3><p>It groups loads for the same site on the same day and asks about unclear or missing details, such as extra time on site.</p></div>
+        <div><p class="n">03</p><h3>Assistant drafts the invoice</h3><p>Once he answers, it suggests prices from his saved rules and past prices. The script checks for loads already billed and adds any fuel surcharge and GST.</p></div>
+        <div><p class="n">04</p><h3>Owner approves or corrects it</h3><p>He reviews the PDF in chat and requests changes. The assistant learns from recurring corrections.</p></div>
+        <div><p class="n">05</p><h3>Assistant sends and files it</h3><p>After he approves the PDF and chooses the recipients, the assistant emails it from his Gmail, logs it in Google Sheets and saves it to his Google Drive.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="approach">
+    <div class="wrap">
+      <p class="section-label">How I Approached It</p>
+      <h2 class="section-headline">Starting with the owner's paperwork and pricing.</h2>
+      <p class="section-body">I started with the owner's scans, pricing guidance and existing invoices, and sent him draft invoices to check before handing over the assistant. Because not every price is fixed, the assistant suggests prices and leaves the final decision to him.</p>
+    </div>
+  </section>
+
+  <section class="tinted" id="result">
+    <div class="wrap">
+      <p class="section-label">The Result</p>
+      <h2 class="section-headline">The owner reviews the invoice and keeps the final say.</h2>
+      <p class="section-body">The AI assistant prepares the owner's weekly invoices from paper BOLs and records each one sent. He supplies any missing details and approves every price.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <p class="section-label">Questions</p>
+      <h2 class="section-headline">Common questions about this setup.</h2>
+      <div class="faq">
+        <details><summary>Can AI create a trucking invoice from a bill of lading (BOL)?</summary><p>Yes. This AI agent reads the ticket numbers, weights and job details on each BOL and prepares a draft invoice for the owner to check.</p></details>
+        <details><summary>Do I upload scanned PDFs or photos of my BOLs?</summary><p>Either. This owner can upload BOLs and accessory sheets as PDFs or photos.</p></details>
+        <details><summary>Does the assistant send invoices automatically?</summary><p>No. It emails an invoice only after the owner approves that PDF and chooses the recipients.</p></details>
+        <details><summary>What happens if paperwork is missing or unclear?</summary><p>The assistant asks the owner. Before pricing, it also asks about any work that isn't on the paperwork.</p></details>
+        <details><summary>Do I need trucking management software (TMS) for this?</summary><p>No. This setup uses chat, Gmail, Google Sheets and Google Drive.</p></details>
+        <details><summary>What does an invoicing setup cost?</summary><p>A single use case such as invoicing starts from about $1,200 after a discovery deposit. See <a href="pricing-and-process.html" style="color:var(--accent);text-decoration:underline">pricing and process</a>.</p></details>
+      </div>
+      <p class="section-body" style="margin-top:2rem">See also <a href="ai-assistant-hauling-case-study.html" style="color:var(--accent);text-decoration:underline">invoicing from job emails</a> and <a href="index.html#process" style="color:var(--accent);text-decoration:underline">how I work</a>.</p>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <div class="wrap">
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-headline">Want this for your business?</h2>
+      <p class="section-body">A short call from anywhere in Canada, or a coffee in the Lower Mainland, about how your business runs and where an assistant could take work off your hands. If there's a simpler fix than AI, I'll point you to it.</p>
+      <div>
+        <form class="contact-form" id="contact-form" data-endpoint="https://script.google.com/macros/s/AKfycbyiezT-Ne0epvk2WkxsApBeJNvUi5ihBRMElowSNRrBGVNM1crvsPYXJJKpA6u-YSwq/exec">
+          <label for="cf-name">Your name</label>
+          <input type="text" id="cf-name" name="name" autocomplete="name" autocapitalize="words" enterkeyhint="next" required />
+          <label for="cf-contact">Email or phone number</label>
+          <input type="text" id="cf-contact" name="contact" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" required />
+          <input type="hidden" name="page" value="bol-invoicing-case-study" />
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
+          <button type="submit" class="btn">Get free advice</button>
+          <p class="contact-form-note" id="contact-form-status" aria-live="polite">I'll reach out the same day to set up a free <span style="white-space:nowrap">15-minute</span> chat.</p>
+        </form>
+
+        <div class="contact-direct">
+          <p class="contact-direct-label">Or reach me directly</p>
+          <div class="contact-pair">
+            <a href="tel:+12369791818">Call</a>
+            <a href="sms:+12369791818">Text</a>
+          </div>
+          <a href="mailto:tyson@arbutuslabs.ca" class="contact-email">tyson@arbutuslabs.ca</a>
+          <p class="contact-meta">
+            <a href="tel:+12369791818">(236) 979-1818</a> &middot; call or text<br />
+            Vancouver, BC &middot; In person in the Lower Mainland, remote across Canada
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div style="padding-bottom:3rem">
+    <div class="wrap"><p class="section-body"><em>By Tyson Chernen, founder of <a href="index.html" style="color:var(--accent);text-decoration:underline">Arbutus Labs</a>, Vancouver, BC.</em></p></div>
+  </div>
+
+  <!-- PHONE ACTION BAR -->
+  <div class="action-bar" id="action-bar">
+    <a href="tel:+12369791818">Call</a>
+    <a href="sms:+12369791818">Text</a>
+    <a href="#contact" class="primary">Get free advice</a>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        <div class="wordmark">ARBUTUS LABS</div>
+        <p class="footer-tagline">Practical AI systems, built inside the tools you already use.</p>
+      </div>
+      <div class="footer-contact">
+        <a href="mailto:tyson@arbutuslabs.ca">tyson@arbutuslabs.ca</a>
+        <a href="tel:+12369791818">(236) 979-1818</a>
+        <a href="https://www.linkedin.com/company/arbutus-lab/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="terms.html">Terms of Service</a>
+        <span>Vancouver, BC &middot; In person in the Lower Mainland, remote across Canada</span>
+        <span>&copy; 2026 Arbutus Labs</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="sms:"], a[href^="mailto:"]');
+      if (!a || typeof gtag !== 'function') return;
+      var kind = a.getAttribute('href').split(':')[0];
+      gtag('event', { tel: 'contact_phone_click', sms: 'contact_text_click', mailto: 'contact_email_click' }[kind], {
+        link_url: a.getAttribute('href'),
+        transport_type: 'beacon'
+      });
+    });
+  </script>
+  <script>
+    (function () {
+      var form = document.getElementById('contact-form');
+      if (!form) return;
+      var btn = form.querySelector('button[type="submit"]');
+      var status = document.getElementById('contact-form-status');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var endpoint = form.getAttribute('data-endpoint');
+        if (!endpoint || endpoint === 'APPS_SCRIPT_URL') return;
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+        fetch(endpoint, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form)) })
+          .then(function () {
+            if (typeof gtag === 'function') gtag('event', 'contact_form_submit');
+            form.reset();
+            btn.textContent = 'Sent';
+            status.textContent = "Got it \u2014 I'll reach out today.";
+          })
+          .catch(function () {
+            btn.disabled = false;
+            btn.textContent = 'Get free advice';
+            status.textContent = 'Something went wrong \u2014 email tyson@arbutuslabs.ca or call (236) 979-1818.';
+          });
+      });
+    })();
+  </script>
+  <script>
+    // Phone action bar: hidden while the page's own call button, the contact section or the footer is on screen
+    (function () {
+      var bar = document.getElementById('action-bar');
+      if (!bar || !('IntersectionObserver' in window)) return;
+      var onScreen = new Set();
+      var seen = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { onScreen[e.isIntersecting ? 'add' : 'delete'](e.target); });
+        bar.classList.toggle('on', onScreen.size === 0);
+      });
+      document.querySelectorAll('.hero-left .btn, .page-hero .btn, #contact, footer').forEach(function (el) { seen.observe(el); });
+    })();
+  </script>
+</body>
+</html>
